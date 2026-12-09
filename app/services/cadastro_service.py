@@ -22,6 +22,7 @@ class DadosCadastro:
     email: str
     senha: str
     senha_confirmacao: str
+    email_confirmacao: str
     cep: str | None = None
     logradouro: str | None = None
     numero: str | None = None
@@ -70,6 +71,8 @@ def validar_cadastro(d: DadosCadastro, hoje: date) -> list[str]:
         erros.append("CPF inválido.")
     if not validar_email(d.email):
         erros.append("E-mail inválido.")
+    elif d.email.strip().lower() != d.email_confirmacao.strip().lower():
+        erros.append("A confirmação de e-mail não confere.")
     if d.data_nascimento is None:
         erros.append("Informe a data de nascimento.")
     elif d.data_nascimento > hoje or d.data_nascimento.year < 1900:

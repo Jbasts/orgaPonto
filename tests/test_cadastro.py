@@ -9,7 +9,8 @@ from app.utils import cpf
 HOJE = date(2026, 12, 9)
 VALIDO = DadosCadastro(
     nome="Maria da Silva", cpf="529.982.247-25", data_nascimento=date(1990, 5, 20),
-    email="maria@exemplo.com.br", senha="Segura123", senha_confirmacao="Segura123",
+    email="maria@exemplo.com.br", email_confirmacao="Maria@Exemplo.com.br ",
+    senha="Segura123", senha_confirmacao="Segura123",
 )
 
 
@@ -41,6 +42,7 @@ def test_cadastro_valido_com_endereco() -> None:
     ("cpf", "123.456.789-00", "CPF"),
     ("nome", "Maria", "nome completo"),
     ("email", "maria@", "E-mail"),
+    ("email_confirmacao", "maria@outro.com", "confirmação de e-mail"),
     ("data_nascimento", None, "nascimento"),
     ("data_nascimento", date(2027, 1, 1), "nascimento"),
     ("data_nascimento", date(2015, 1, 1), "Idade mínima"),

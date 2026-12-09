@@ -62,10 +62,11 @@ def executar_seed(env: dict[str, str]) -> list[str]:
         return ["Jornada e local OK. Admin já existia, nada alterado."]
 
     senha = env.get("ADMIN_SENHA", "")
+    email = env.get("ADMIN_EMAIL", "").strip()
     dados = DadosCadastro(
         nome=env.get("ADMIN_NOME", ""), cpf=cpf,
         data_nascimento=_ler_nascimento(env.get("ADMIN_NASCIMENTO", "")),
-        email=env.get("ADMIN_EMAIL", "").strip(), senha=senha, senha_confirmacao=senha,
+        email=email, email_confirmacao=email, senha=senha, senha_confirmacao=senha,
     )
     erros = validar_cadastro(dados, date.today())
     if erros:
