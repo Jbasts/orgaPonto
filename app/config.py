@@ -36,8 +36,10 @@ class TestConfig(Config):
     TESTING: bool = True
     WTF_CSRF_ENABLED: bool = False
     RATELIMIT_ENABLED: bool = False
+    # Nunca usa o banco principal: os testes apagam as tabelas.
     SQLALCHEMY_DATABASE_URI: str = os.getenv(
-        "DATABASE_URL_TESTE", Config.SQLALCHEMY_DATABASE_URI
+        "DATABASE_URL_TESTE",
+        Config.SQLALCHEMY_DATABASE_URI.rsplit("/", 1)[0] + "/orga_ponto_teste",
     )
 
 
