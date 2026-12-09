@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orga Ponto — Telas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#263A4E; --navy-2:#334F6C; --deep:#0E1424; --gold:#CEA06C; --gold-2:#E3C08F;
+  --bg:#F3F5F8; --card:#FFFFFF; --line:#E3E7ED; --text:#1B2533; --muted:#87898F;
+  --ok:#2E9E6B; --ok-bg:#E6F5EE; --warn:#C98A1B; --warn-bg:#FBF1DE; --err:#C8463D; --err-bg:#FBE9E7; --info:#2F6FB0; --info-bg:#E5EEF8;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,sans-serif;color:var(--text);background:#DCE1E8}
+h1,h2,h3,.cond{font-family:"Roboto Condensed",Roboto,sans-serif}
+.gallery{display:flex;flex-direction:column;gap:56px;padding:48px;align-items:flex-start}
+.gallery-title{font-family:"Roboto Condensed";font-size:34px;color:var(--navy)}
+.gallery-sub{color:#5b6675;margin-top:6px;max-width:900px;line-height:1.5}
+.shot{display:flex;flex-direction:column;gap:12px}
+.shot-label{font-family:"Roboto Condensed";font-size:18px;color:var(--navy);font-weight:700}
+.shot-label span{display:inline-block;background:var(--gold);color:var(--deep);border-radius:6px;padding:2px 8px;margin-right:8px;font-size:14px}
+.row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+/* single-screen mode for screenshots */
+body.single{background:transparent}
+body.single .gallery{padding:0;gap:0}
+body.single .gallery-head,body.single .shot-label{display:none}
+body.single .shot{display:none}
+body.single .shot.on{display:flex}
+body.single .row{display:block}
+body.single .phone{margin:10px}
+
+/* ---------- logo ---------- */
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.logo-mark b{font-family:"Roboto Condensed";font-weight:700;color:var(--navy);font-size:17px;letter-spacing:-1px}
+.logo-txt{font-family:"Roboto Condensed";font-weight:700;color:#fff;font-size:18px;line-height:1}
+.logo-txt small{display:block;font-family:Roboto;font-weight:400;font-size:10px;letter-spacing:2px;color:var(--gold);margin-top:3px;text-transform:uppercase}
+
+/* ---------- phone ---------- */
+.phone{width:390px;height:844px;border-radius:44px;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 0 0 10px #111827,0 30px 60px rgba(14,20,36,.35);display:flex;flex-direction:column}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:500;flex:none}
+.status.dark{color:#fff}
+.status i{font-style:normal;letter-spacing:2px}
+.p-top{background:linear-gradient(160deg,var(--deep) 0%,var(--navy) 70%,var(--navy-2) 100%);color:#fff;padding:0 22px 22px}
+.p-body{flex:1;padding:18px 18px 0;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.tabbar{height:78px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;flex:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.tab.on{color:var(--navy);font-weight:700}
+.tab svg{width:22px;height:22px}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;font-weight:700;font-size:15px;border:none;width:100%;font-family:Roboto}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-sm{height:36px;font-size:13px;border-radius:9px;width:auto;padding:0 14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:500;color:#cfd6df;letter-spacing:.3px}
+.field.light label{color:#5b6675}
+.input{height:52px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;padding:0 16px;color:#fff;font-size:16px;gap:10px}
+.input.light{background:#fff;border:1px solid var(--line);color:var(--text)}
+.input .ph{color:#8f9bab}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:5px 10px;border-radius:99px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.err{background:var(--err-bg);color:var(--err)}
+.pill.info{background:var(--info-bg);color:var(--info)}
+.pill.gray{background:#EEF1F5;color:#5b6675}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* timeline of punches */
+.punches{display:flex;flex-direction:column}
+.punch{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.punch:last-child{border-bottom:none}
+.p-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+.p-ico svg{width:20px;height:20px}
+.p-ico.done{background:var(--ok-bg);color:var(--ok)}
+.p-ico.next{background:#FFF6EA;color:var(--gold);outline:2px solid var(--gold)}
+.p-ico.todo{background:#EEF1F5;color:#9aa5b3}
+.punch .t{font-weight:700;font-size:18px;font-family:"Roboto Condensed"}
+.punch .n{font-size:13px;color:#5b6675}
+
+/* ---------- desktop ---------- */
+.desk{width:1440px;height:900px;background:var(--bg);display:flex;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px rgba(14,20,36,.25)}
+.side{width:248px;background:linear-gradient(180deg,var(--deep),var(--navy));color:#c9d2de;padding:22px 16px;display:flex;flex-direction:column;gap:4px;flex:none}
+.side .logo{margin:0 6px 26px}
+.nav-h{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#6f7f93;margin:16px 10px 6px}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px}
+.nav svg{width:18px;height:18px;opacity:.85}
+.nav.on{background:rgba(206,160,108,.14);color:var(--gold);font-weight:500}
+.nav .badge{margin-left:auto;background:var(--gold);color:var(--deep);font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.avatar.n{background:#DCE4EE;color:var(--navy)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px;flex:none}
+.topbar h1{font-size:22px;color:var(--navy)}
+.crumb{font-size:12px;color:var(--muted)}
+.search{margin-left:auto;width:300px;height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--muted);font-size:13px}
+.content{padding:24px 28px;display:flex;flex-direction:column;gap:20px;overflow:hidden;flex:1}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.kpi .k{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-family:"Roboto Condensed";font-size:32px;font-weight:700;color:var(--navy);margin-top:6px}
+.kpi .d{font-size:12px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;min-height:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0}
+.panel-h{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel-h h3{font-size:17px;color:var(--navy)}
+.panel-h .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:11px 18px;background:#FAFBFC;border-bottom:1px solid var(--line)}
+td{padding:11px 18px;border-bottom:1px solid #EEF1F5;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.who{display:flex;align-items:center;gap:10px}
+.who .avatar{width:30px;height:30px;font-size:11px}
+.who b{font-weight:500;display:block}
+.mono{font-family:"Roboto Condensed";font-size:14px;font-weight:700;color:var(--navy)}
+.mono.edited{color:var(--warn)}
+.mono.miss{color:var(--err)}
+.chip-btn{height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;color:var(--text)}
+.chip-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:700}
+.chip-btn.navy{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
+.chip-btn svg{width:15px;height:15px}
+.bar{height:8px;border-radius:9px;background:#EEF1F5;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.overlay{position:absolute;inset:0;background:rgba(14,20,36,.45);display:flex;align-items:center;justify-content:center}
+.modal{width:560px;background:#fff;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.3);overflow:hidden}
+.modal-h{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal-h h3{font-size:20px;color:var(--navy)}
+.modal-b{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.modal-f{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#FAFBFC}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.textarea{min-height:84px;border-radius:12px;border:1px solid var(--line);padding:12px 14px;font-size:14px;color:var(--text);line-height:1.45}
+.select{height:44px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;background:#fff}
+.input-d{height:44px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;font-size:14px;background:#fff;gap:8px}
+.input-d.focus{border:2px solid var(--gold)}
+.note{display:flex;gap:10px;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45}
+.note.warn{background:var(--warn-bg);color:#7a5410}
+.note.info{background:var(--info-bg);color:#1f4d7d}
+.note svg{width:18px;height:18px;flex:none;margin-top:1px}
+.map{border-radius:12px;position:relative;overflow:hidden;background:
+ linear-gradient(0deg,rgba(255,255,255,.0),rgba(255,255,255,0)),
+ repeating-linear-gradient(90deg,#E8ECF1 0 1px,transparent 1px 46px),
+ repeating-linear-gradient(0deg,#E8ECF1 0 1px,transparent 1px 46px),#F6F8FA}
+.map .road{position:absolute;background:#fff;border:1px solid #E1E6EC}
+.map .fence{position:absolute;border-radius:50%;border:2px dashed var(--gold);background:rgba(206,160,108,.14)}
+.map .pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--navy);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.map .pin::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.map .me{position:absolute;width:18px;height:18px;border-radius:50%;background:#2F6FB0;border:3px solid #fff;box-shadow:0 0 0 8px rgba(47,111,176,.2)}
+.legend{display:flex;gap:14px;font-size:12px;color:#5b6675}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v6M10 3v8a3 3 0 0 1-3 3M17 21V3c-2 1-3 4-3 7s1 4 3 4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-pin-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-11.9-5"/><path d="M5.3 7.4A7 7 0 0 0 5 10c0 5.8 7 12 7 12"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13 7.5 5h9L19 13M7 16.5h.01M10 16.5h.01"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="10" height="13" rx="2"/><path d="M9 9V3h6v6M10.5 5.5h.01M13.5 5.5h.01"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"/></symbol>
+ </defs>
+</svg>
+
+<div class="gallery">
+ <div class="gallery-head">
+  <div class="gallery-title">Orga Ponto — telas do sistema</div>
+  <div class="gallery-sub">Identidade tirada do site da Orga Tecnologia: azul-marinho <b>#263A4E</b>, dourado <b>#CEA06C</b>, fundo escuro <b>#0E1424</b>, fontes Roboto e Roboto Condensed. O app do funcionário é web responsivo (PWA) e funciona em Android e iPhone pelo navegador; o painel do admin é para desktop. Jornada de referência: 08:00 às 17:40 com 1h de almoço.</div>
+ </div>
+
+ <!-- ===================== FUNCIONÁRIO (MOBILE) ===================== -->
+ <div class="row">
+
+  <!-- 01 LOGIN -->
+  <div class="shot" id="s01">
+   <div class="shot-label"><span>01</span>Login: CPF e senha registram a entrada</div>
+   <div class="phone" style="background:var(--deep)">
+    <div class="status dark"><span>7:56</span><i>▮▮▮ ◔ ▭</i></div>
+    <div style="flex:1;display:flex;flex-direction:column;padding:30px 26px 34px;background:radial-gradient(120% 70% at 100% 0%,rgba(206,160,108,.20),transparent 60%),linear-gradient(170deg,var(--deep) 0%,var(--navy) 100%);color:#fff">
+     <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Orga Tecnologia</small></div></div>
+     <div style="margin-top:58px">
+      <div style="font-size:13px;color:var(--gold);letter-spacing:2px;text-transform:uppercase">Segunda, 08 de dezembro</div>
+      <div class="cond" style="font-size:64px;font-weight:700;line-height:1;margin-top:8px">07:56<span style="font-size:28px;color:#9fb0c3">:41</span></div>
+      <div style="font-size:14px;color:#aab6c5;margin-top:8px">Jornada de hoje: 08:00 às 17:40</div>
+     </div>
+     <div style="margin-top:36px;display:flex;flex-direction:column;gap:16px">
+      <div class="field"><label>CPF</label><div class="input"><svg width="18" height="18" style="color:#8f9bab"><use href="#i-user"/></svg>123.456.789-00</div></div>
+      <div class="field"><label>Senha</label><div class="input"><svg width="18" height="18" style="color:#8f9bab"><use href="#i-lock"/></svg>••••••••<svg width="18" height="18" style="margin-left:auto;color:#8f9bab"><use href="#i-eye"/></svg></div></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#9fe0bf;background:rgba(46,158,107,.14);border:1px solid rgba(46,158,107,.35);border-radius:10px;padding:10px 12px"><svg width="16" height="16"><use href="#i-pin"/></svg>Localização ativa · Dentro da área da empresa</div>
+     </div>
+     <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+      <button class="btn btn-gold"><svg width="20" height="20"><use href="#i-in"/></svg>Entrar e registrar entrada</button>
+      <div style="text-align:center;font-size:13px;color:#8f9bab">Esqueci minha senha · Falar com o RH</div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 02 LOCALIZAÇÃO BLOQUEADA -->
+  <div class="shot" id="s02">
+   <div class="shot-label"><span>02</span>Bloqueio: sem localização não registra</div>
+   <div class="phone">
+    <div class="status"><span>7:57</span><i>▮▮▮ ◔ ▭</i></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 28px 34px;text-align:center">
+     <div style="width:120px;height:120px;border-radius:50%;background:var(--err-bg);display:grid;place-items:center;margin-top:40px"><svg width="56" height="56" style="color:var(--err)"><use href="#i-pin-off"/></svg></div>
+     <h2 style="font-size:28px;color:var(--navy);margin-top:28px">Ative sua localização</h2>
+     <p style="color:#5b6675;margin-top:12px;line-height:1.55;font-size:15px">O registro de ponto só é liberado com a localização ligada. Ela é usada <b>apenas no momento da marcação</b> para confirmar que você está na empresa.</p>
+     <div class="card" style="margin-top:26px;text-align:left;width:100%;display:flex;flex-direction:column;gap:12px">
+      <div class="small" style="font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.8px">Como ativar</div>
+      <div style="display:flex;gap:10px;font-size:14px;color:#3b4757"><svg width="18" height="18" style="flex:none;color:var(--navy)"><use href="#i-phone"/></svg><span><b>Android:</b> puxe a barra de notificações e toque em “Local”. Depois permita no Chrome.</span></div>
+      <div style="display:flex;gap:10px;font-size:14px;color:#3b4757"><svg width="18" height="18" style="flex:none;color:var(--navy)"><use href="#i-phone"/></svg><span><b>iPhone:</b> Ajustes › Privacidade › Serviços de Localização › Safari › “Ao Usar o App”.</span></div>
+     </div>
+     <div style="margin-top:auto;width:100%;display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-navy"><svg width="20" height="20"><use href="#i-pin"/></svg>Tentar novamente</button>
+      <button class="btn btn-ghost">Estou fora da empresa (serviço externo)</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 03 ENTRADA REGISTRADA -->
+  <div class="shot" id="s03">
+   <div class="shot-label"><span>03</span>Entrada registrada automaticamente</div>
+   <div class="phone" style="background:linear-gradient(170deg,var(--deep),var(--navy))">
+    <div class="status dark"><span>7:57</span><i>▮▮▮ ◔ ▭</i></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:30px 26px 34px;color:#fff;text-align:center">
+     <div style="width:132px;height:132px;border-radius:50%;background:rgba(46,158,107,.16);display:grid;place-items:center;margin-top:70px;box-shadow:0 0 0 14px rgba(46,158,107,.08)"><div style="width:88px;height:88px;border-radius:50%;background:var(--ok);display:grid;place-items:center"><svg width="46" height="46" style="color:#fff"><use href="#i-check"/></svg></div></div>
+     <div style="font-size:13px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:34px">Entrada registrada</div>
+     <div class="cond" style="font-size:72px;font-weight:700;line-height:1;margin-top:8px">07:57</div>
+     <div style="color:#aab6c5;margin-top:10px">Bom dia, <b style="color:#fff">Paula</b>! Bom trabalho.</div>
+     <div style="margin-top:30px;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;text-align:left;font-size:14px">
+      <div style="display:flex;justify-content:space-between"><span style="color:#8f9bab">Local</span><span>Sede Petrópolis · 18 m</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:#8f9bab">Aparelho</span><span>iPhone · Safari</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:#8f9bab">Situação</span><span style="color:#9fe0bf">No horário (tolerância 10 min)</span></div>
+     </div>
+     <button class="btn btn-gold" style="margin-top:auto">Ir para o meu ponto</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- 04 HOME DO FUNCIONÁRIO -->
+  <div class="shot" id="s04">
+   <div class="shot-label"><span>04</span>Meu dia: almoço e saída são manuais</div>
+   <div class="phone">
+    <div class="p-top">
+     <div class="status dark" style="padding:0 4px"><span>12:02</span><i>▮▮▮ ◔ ▭</i></div>
+     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+      <div class="logo"><div class="logo-mark" style="width:34px;height:34px"><b style="font-size:15px">OT</b></div><div><div style="font-size:12px;color:#aab6c5">Olá,</div><div style="font-weight:700">Paula Bastos</div></div></div>
+      <svg width="22" height="22"><use href="#i-bell"/></svg>
+     </div>
+     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px">
+      <div><div style="font-size:12px;color:#aab6c5">Trabalhado hoje</div><div class="cond" style="font-size:40px;font-weight:700;line-height:1.05">04:05</div></div>
+      <div style="text-align:right"><div style="font-size:12px;color:#aab6c5">Banco de horas</div><div class="cond" style="font-size:22px;font-weight:700;color:var(--gold)">+02:35</div></div>
+     </div>
+     <div class="bar" style="margin-top:12px;background:rgba(255,255,255,.12)"><i style="width:47%"></i></div>
+     <div style="display:flex;justify-content:space-between;font-size:11px;color:#8f9bab;margin-top:6px"><span>08:00</span><span>Meta 8h40</span><span>17:40</span></div>
+    </div>
+    <div class="p-body">
+     <div class="card" style="padding:16px;border:2px solid var(--gold);background:#FFFCF7">
+      <div style="display:flex;align-items:center;gap:8px"><span class="pill warn"><span class="dot"></span>Próxima marcação</span><span class="small muted" style="margin-left:auto"><svg width="12" height="12" style="vertical-align:-1px"><use href="#i-pin"/></svg> Na empresa</span></div>
+      <div style="font-weight:700;font-size:19px;color:var(--navy);margin-top:10px" class="cond">Saída para o almoço</div>
+      <button class="btn btn-navy" style="margin-top:12px"><svg width="20" height="20"><use href="#i-food"/></svg>Registrar saída do almoço · 12:02</button>
+     </div>
+     <div class="card" style="padding:6px 16px">
+      <div class="punches">
+       <div class="punch"><div class="p-ico done"><svg><use href="#i-in"/></svg></div><div><div class="n">Entrada <span class="pill gray" style="padding:2px 7px;font-size:10px;margin-left:4px">automática</span></div><div class="t">07:57</div></div><span class="pill ok" style="margin-left:auto">OK</span></div>
+       <div class="punch"><div class="p-ico next"><svg><use href="#i-food"/></svg></div><div><div class="n">Saída almoço</div><div class="t" style="color:var(--gold)">agora</div></div></div>
+       <div class="punch"><div class="p-ico todo"><svg><use href="#i-back"/></svg></div><div><div class="n">Volta almoço</div><div class="t muted">--:--</div></div><span class="small muted" style="margin-left:auto">mín. 1h</span></div>
+       <div class="punch"><div class="p-ico todo"><svg><use href="#i-out"/></svg></div><div><div class="n">Saída</div><div class="t muted">--:--</div></div><span class="small muted" style="margin-left:auto">prev. 17:40</span></div>
+      </div>
+     </div>
+     <button class="btn btn-ghost" style="height:46px"><svg width="18" height="18"><use href="#i-msg"/></svg>Justificar um ponto</button>
+    </div>
+    <div class="tabbar">
+     <div class="tab on"><svg><use href="#i-home"/></svg>Hoje</div>
+     <div class="tab"><svg><use href="#i-list"/></svg>Histórico</div>
+     <div class="tab"><svg><use href="#i-msg"/></svg>Justificativas</div>
+     <div class="tab"><svg><use href="#i-user"/></svg>Perfil</div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 05 CONFIRMAR MARCAÇÃO -->
+  <div class="shot" id="s05">
+   <div class="shot-label"><span>05</span>Confirmação antes de marcar</div>
+   <div class="phone">
+    <div class="status"><span>13:03</span><i>▮▮▮ ◔ ▭</i></div>
+    <div style="flex:1;position:relative;background:var(--bg)">
+     <div class="map" style="position:absolute;inset:0">
+      <div class="road" style="left:-20px;right:-20px;top:300px;height:26px"></div>
+      <div class="road" style="top:-20px;bottom:-20px;left:210px;width:26px"></div>
+      <div class="fence" style="left:95px;top:170px;width:220px;height:220px"></div>
+      <div class="pin" style="left:192px;top:254px"></div>
+      <div class="me" style="left:236px;top:300px"></div>
+     </div>
+     <div style="position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:22px;padding:22px 20px 20px;box-shadow:0 -10px 40px rgba(14,20,36,.18)">
+      <div style="width:40px;height:4px;border-radius:9px;background:#D5DCE4;margin:-10px auto 16px"></div>
+      <div style="display:flex;align-items:center;gap:12px">
+       <div class="p-ico next" style="outline:none;width:48px;height:48px"><svg style="width:24px;height:24px"><use href="#i-back"/></svg></div>
+       <div><div class="small muted">Confirmar marcação</div><div class="cond" style="font-size:22px;font-weight:700;color:var(--navy)">Volta do almoço</div></div>
+       <div class="cond" style="margin-left:auto;font-size:34px;font-weight:700;color:var(--navy)">13:03</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><span class="pill ok"><svg width="13" height="13"><use href="#i-pin"/></svg>Dentro da área · 22 m</span><span class="pill info">Intervalo: 1h01</span></div>
+      <div class="note info" style="margin-top:14px"><svg><use href="#i-info"/></svg><span>Após confirmar, o horário não pode ser alterado por você. Em caso de erro, envie uma justificativa ao administrador.</span></div>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px">
+       <button class="btn btn-ghost">Cancelar</button>
+       <button class="btn btn-gold"><svg width="20" height="20"><use href="#i-check"/></svg>Confirmar</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 06 HISTÓRICO -->
+  <div class="shot" id="s06">
+   <div class="shot-label"><span>06</span>Histórico e banco de horas</div>
+   <div class="phone">
+    <div class="status"><span>18:10</span><i>▮▮▮ ◔ ▭</i></div>
+    <div style="padding:6px 18px 0">
+     <h2 style="font-size:26px;color:var(--navy)">Histórico</h2>
+     <div style="display:flex;gap:8px;margin-top:12px">
+      <span class="pill" style="background:var(--navy);color:#fff;padding:7px 14px">Semana</span><span class="pill gray" style="padding:7px 14px">Mês</span><span class="pill gray" style="padding:7px 14px">Período</span>
+     </div>
+    </div>
+    <div class="p-body" style="padding-top:14px">
+     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div class="card" style="padding:12px"><div class="small muted">Trabalhado</div><div class="cond" style="font-size:22px;font-weight:700;color:var(--navy)">35:12</div></div>
+      <div class="card" style="padding:12px"><div class="small muted">Previsto</div><div class="cond" style="font-size:22px;font-weight:700;color:var(--navy)">34:40</div></div>
+      <div class="card" style="padding:12px"><div class="small muted">Saldo</div><div class="cond" style="font-size:22px;font-weight:700;color:var(--ok)">+00:32</div></div>
+     </div>
+     <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center"><b class="cond" style="color:var(--navy);font-size:16px">01 a 05 de dezembro</b><span class="small muted">Ent · Alm · Volta · Saída</span></div>
+      <div style="display:flex;flex-direction:column">
+       <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #EEF1F5;gap:10px"><div style="width:38px"><b>Seg</b><div class="small muted">01</div></div><div class="mono" style="flex:1;font-weight:400">07:58 · 12:00 · 13:00 · 17:42</div><span class="pill ok">8:44</span></div>
+       <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #EEF1F5;gap:10px"><div style="width:38px"><b>Ter</b><div class="small muted">02</div></div><div class="mono" style="flex:1;font-weight:400">08:14 · 12:05 · 13:05 · 17:40</div><span class="pill warn">Atraso</span></div>
+       <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #EEF1F5;gap:10px;background:#FFFCF7"><div style="width:38px"><b>Qua</b><div class="small muted">03</div></div><div class="mono" style="flex:1;font-weight:400">07:55 · 12:00 · 13:00 · <span style="color:var(--err)">--:--</span></div><span class="pill err">Falta saída</span></div>
+       <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #EEF1F5;gap:10px"><div style="width:38px"><b>Qui</b><div class="small muted">04</div></div><div class="mono" style="flex:1;font-weight:400">07:59 · 12:01 · 13:01 · <span style="color:var(--warn)">18:30*</span></div><span class="pill info">Ajustado</span></div>
+       <div style="display:flex;align-items:center;padding:12px 14px;gap:10px"><div style="width:38px"><b>Sex</b><div class="small muted">05</div></div><div class="mono" style="flex:1;font-weight:400">Atestado médico</div><span class="pill gray">Abonado</span></div>
+      </div>
+     </div>
+     <div class="small muted" style="padding:0 4px">* horário ajustado pelo administrador. Toque no dia para ver o motivo.</div>
+    </div>
+    <div class="tabbar">
+     <div class="tab"><svg><use href="#i-home"/></svg>Hoje</div>
+     <div class="tab on"><svg><use href="#i-list"/></svg>Histórico</div>
+     <div class="tab"><svg><use href="#i-msg"/></svg>Justificativas</div>
+     <div class="tab"><svg><use href="#i-user"/></svg>Perfil</div>
+    </div>
+   </div>
+  </div>
+
+  <!-- 07 JUSTIFICAR -->
+  <div class="shot" id="s07">
+   <div class="shot-label"><span>07</span>Justificativa com anexo</div>
+   <div class="phone">
+    <div class="status"><span>18:12</span><i>▮▮▮ ◔ ▭</i></div>
+    <div style="padding:6px 18px 0;display:flex;align-items:center;gap:10px"><svg width="22" height="22" style="color:var(--navy);transform:scaleX(-1)"><use href="#i-out"/></svg><h2 style="font-size:24px;color:var(--navy)">Nova justificativa</h2></div>
+    <div class="p-body" style="gap:16px">
+     <div class="field light"><label>Dia</label><div class="input light" style="height:48px"><svg width="18" height="18" style="color:var(--muted)"><use href="#i-cal"/></svg>Quarta, 03/12/2026<span class="pill err" style="margin-left:auto">Falta saída</span></div></div>
+     <div class="field light"><label>Tipo</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+       <div class="card" style="padding:11px;border:2px solid var(--gold);background:#FFFCF7;font-size:14px;font-weight:500">Esqueci de marcar</div>
+       <div class="card" style="padding:11px;font-size:14px">Atestado médico</div>
+       <div class="card" style="padding:11px;font-size:14px">Serviço externo</div>
+       <div class="card" style="padding:11px;font-size:14px">Problema no app</div>
+       <div class="card" style="padding:11px;font-size:14px">Atraso</div>
+       <div class="card" style="padding:11px;font-size:14px">Outro</div>
+      </div>
+     </div>
+     <div class="field light"><label>Horário correto (sugestão)</label><div class="input light" style="height:48px"><svg width="18" height="18" style="color:var(--muted)"><use href="#i-clock"/></svg>Saída · 17:45</div></div>
+     <div class="field light"><label>Descrição</label><div class="textarea" style="min-height:76px">Saí às 17:45, mas a bateria do celular acabou antes de marcar a saída.</div></div>
+     <div style="border:1.5px dashed #C9D1DB;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;font-size:14px;color:#5b6675"><svg width="20" height="20"><use href="#i-doc"/></svg>Anexar foto ou PDF (opcional)</div>
+     <button class="btn btn-gold" style="margin-top:auto;margin-bottom:18px">Enviar para o administrador</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- ===================== ADMIN (DESKTOP) ===================== -->
+
+ <!-- 08 DASHBOARD -->
+ <div class="shot" id="s08">
+  <div class="shot-label"><span>08</span>Admin: painel do dia</div>
+  <div class="desk">
+   <aside class="side">
+    <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Administração</small></div></div>
+    <div class="nav on"><svg><use href="#i-grid"/></svg>Painel</div>
+    <div class="nav"><svg><use href="#i-clock"/></svg>Espelho de ponto</div>
+    <div class="nav"><svg><use href="#i-msg"/></svg>Justificativas<span class="badge">4</span></div>
+    <div class="nav"><svg><use href="#i-hourglass"/></svg>Banco de horas</div>
+    <div class="nav"><svg><use href="#i-chart"/></svg>Relatórios</div>
+    <div class="nav-h">Cadastros</div>
+    <div class="nav"><svg><use href="#i-users"/></svg>Funcionários</div>
+    <div class="nav"><svg><use href="#i-cal"/></svg>Jornadas e feriados</div>
+    <div class="nav"><svg><use href="#i-pin"/></svg>Locais (cerca virtual)</div>
+    <div class="nav-h">Segurança</div>
+    <div class="nav"><svg><use href="#i-shield"/></svg>Log de acessos</div>
+    <div class="nav"><svg><use href="#i-db"/></svg>Backup</div>
+    <div class="nav"><svg><use href="#i-gear"/></svg>Configurações</div>
+    <div class="side-foot"><div class="avatar">AD</div><div style="font-size:13px"><div style="color:#fff;font-weight:500">Administrador</div><div style="color:#8f9bab;font-size:11px">admin@orga</div></div></div>
+   </aside>
+   <div class="main">
+    <div class="topbar"><div><div class="crumb">Segunda, 08 de dezembro de 2026</div><h1>Painel do dia</h1></div><div class="search"><svg width="16" height="16"><use href="#i-search"/></svg>Buscar funcionário ou CPF…</div><svg width="22" height="22" style="color:var(--navy)"><use href="#i-bell"/></svg></div>
+    <div class="content">
+     <div class="kpis">
+      <div class="kpi"><div class="k">Presentes agora <span class="pill ok"><span class="dot"></span>ao vivo</span></div><div class="v">17<span style="font-size:18px;color:var(--muted)"> / 21</span></div><div class="d muted">81% da equipe</div></div>
+      <div class="kpi"><div class="k">No almoço</div><div class="v">5</div><div class="d muted">2 voltam em 10 min</div></div>
+      <div class="kpi"><div class="k">Atrasos hoje</div><div class="v" style="color:var(--warn)">3</div><div class="d" style="color:var(--warn)">após 08:10</div></div>
+      <div class="kpi"><div class="k">Sem marcação</div><div class="v" style="color:var(--err)">2</div><div class="d" style="color:var(--err)">não registraram entrada</div></div>
+      <div class="kpi"><div class="k">Justificativas</div><div class="v" style="color:var(--gold)">4</div><div class="d muted">aguardando análise</div></div>
+     </div>
+     <div class="grid2" style="flex:1">
+      <div class="panel">
+       <div class="panel-h"><h3>Marcações de hoje</h3><div class="r"><span class="chip-btn"><svg><use href="#i-filter"/></svg>Todos os setores</span><span class="chip-btn"><svg><use href="#i-dl"/></svg>Exportar</span></div></div>
+       <table>
+        <thead><tr><th>Funcionário</th><th>Entrada</th><th>Saída alm.</th><th>Volta alm.</th><th>Saída</th><th>Situação</th></tr></thead>
+        <tbody>
+         <tr><td><div class="who"><div class="avatar n">PB</div><div><b>Paula Bastos</b><span class="small muted">Suporte TI</span></div></div></td><td class="mono">07:57</td><td class="mono">12:02</td><td class="mono">13:03</td><td class="mono muted">--:--</td><td><span class="pill ok"><span class="dot"></span>Trabalhando</span></td></tr>
+         <tr><td><div class="who"><div class="avatar n">RM</div><div><b>Rafael Moreira</b><span class="small muted">Impressão</span></div></div></td><td class="mono">08:16</td><td class="mono">12:10</td><td class="mono muted">--:--</td><td class="mono muted">--:--</td><td><span class="pill info"><span class="dot"></span>Almoço</span></td></tr>
+         <tr><td><div class="who"><div class="avatar n">JS</div><div><b>Juliana Souza</b><span class="small muted">Comercial</span></div></div></td><td class="mono">08:22</td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono muted">--:--</td><td><span class="pill warn"><span class="dot"></span>Atraso 22 min</span></td></tr>
+         <tr><td><div class="who"><div class="avatar n">CF</div><div><b>Carlos Ferreira</b><span class="small muted">Suporte TI</span></div></div></td><td class="mono miss">--:--</td><td class="mono muted">--:--</td><td class="mono muted">--:--</td><td class="mono muted">--:--</td><td><span class="pill err"><span class="dot"></span>Sem entrada</span></td></tr>
+         <tr><td><div class="who"><div class="avatar n">AL</div><div><b>Ana Lima</b><span class="small muted">Administrativo</span></div></div></td><td class="mono">07:49</td><td class="mono">11:58</td><td class="mono">12:58</td><td class="mono muted">--:--</td><td><span class="pill ok"><span class="dot"></span>Trabalhando</span></td></tr>
+         <tr><td><div class="who"><div class="avatar n">MT</div><div><b>Marcos Teixeira</b><span class="small muted">Hiper</span></div></div></td><td class="mono">07:55</td><td class="mono">12:01</td><td class="mono">13:01</td><td class="mono muted">--:--</td><td><span class="pill gray"><svg width="12" height="12"><use href="#i-pin"/></svg>Externo</span></td></tr>
+         <tr><td><div class="who"><div class="avatar n">LC</div><div><b>Larissa Costa</b><span class="small muted">Impressão</span></div></div></td><td class="mono" colspan="4" style="font-weight:400;color:var(--muted)">Férias até 19/12</td><td><span class="pill gray">Férias</span></td></tr>
+        </tbody>
+       </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;min-height:0">
+       <div class="panel">
+        <div class="panel-h"><h3>Onde marcaram</h3><div class="r"><span class="small muted">Sede Petrópolis · raio 150 m</span></div></div>
+        <div class="map" style="height:190px;margin:14px;border-radius:10px">
+         <div class="road" style="left:-10px;right:-10px;top:92px;height:20px"></div>
+         <div class="road" style="top:-10px;bottom:-10px;left:250px;width:20px"></div>
+         <div class="fence" style="left:150px;top:22px;width:150px;height:150px"></div>
+         <div class="pin" style="left:212px;top:74px"></div>
+         <div class="me" style="left:190px;top:110px;width:12px;height:12px;box-shadow:none;background:var(--ok)"></div>
+         <div class="me" style="left:240px;top:70px;width:12px;height:12px;box-shadow:none;background:var(--ok)"></div>
+         <div class="me" style="left:260px;top:130px;width:12px;height:12px;box-shadow:none;background:var(--ok)"></div>
+         <div class="me" style="left:420px;top:40px;width:12px;height:12px;box-shadow:none;background:var(--warn)"></div>
+        </div>
+        <div class="legend" style="padding:0 16px 14px"><span><i class="sw" style="background:var(--ok)"></i>Dentro da área</span><span><i class="sw" style="background:var(--warn)"></i>Fora (externo justificado)</span></div>
+       </div>
+       <div class="panel" style="flex:1">
+        <div class="panel-h"><h3>Alertas</h3></div>
+        <div style="padding:6px 18px;display:flex;flex-direction:column">
+         <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF1F5;font-size:13px"><svg width="18" height="18" style="color:var(--err);flex:none"><use href="#i-alert"/></svg><span><b>Carlos Ferreira</b> não registrou entrada. Lembrete enviado às 08:15.</span></div>
+         <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF1F5;font-size:13px"><svg width="18" height="18" style="color:var(--warn);flex:none"><use href="#i-pin-off"/></svg><span>Tentativa de marcação <b>fora da área</b> (2,4 km) · Rafael Moreira · 08:12</span></div>
+         <div style="display:flex;gap:10px;padding:10px 0;font-size:13px"><svg width="18" height="18" style="color:var(--info);flex:none"><use href="#i-db"/></svg><span>Último backup há <b>6 dias</b>. Próximo previsto: sexta, 12/12.</span></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 09 ESPELHO + AJUSTE -->
+ <div class="shot" id="s09">
+  <div class="shot-label"><span>09</span>Admin: espelho de ponto e ajuste de horário (com auditoria)</div>
+  <div class="desk" style="position:relative">
+   <aside class="side">
+    <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Administração</small></div></div>
+    <div class="nav"><svg><use href="#i-grid"/></svg>Painel</div>
+    <div class="nav on"><svg><use href="#i-clock"/></svg>Espelho de ponto</div>
+    <div class="nav"><svg><use href="#i-msg"/></svg>Justificativas<span class="badge">4</span></div>
+    <div class="nav"><svg><use href="#i-hourglass"/></svg>Banco de horas</div>
+    <div class="nav"><svg><use href="#i-chart"/></svg>Relatórios</div>
+    <div class="nav-h">Cadastros</div>
+    <div class="nav"><svg><use href="#i-users"/></svg>Funcionários</div>
+    <div class="nav"><svg><use href="#i-cal"/></svg>Jornadas e feriados</div>
+    <div class="nav"><svg><use href="#i-pin"/></svg>Locais (cerca virtual)</div>
+    <div class="nav-h">Segurança</div>
+    <div class="nav"><svg><use href="#i-shield"/></svg>Log de acessos</div>
+    <div class="nav"><svg><use href="#i-db"/></svg>Backup</div>
+    <div class="nav"><svg><use href="#i-gear"/></svg>Configurações</div>
+    <div class="side-foot"><div class="avatar">AD</div><div style="font-size:13px"><div style="color:#fff;font-weight:500">Administrador</div><div style="color:#8f9bab;font-size:11px">admin@orga</div></div></div>
+   </aside>
+   <div class="main">
+    <div class="topbar"><div><div class="crumb">Espelho de ponto › Paula Bastos</div><h1>Dezembro de 2026</h1></div><div class="r" style="margin-left:auto;display:flex;gap:8px"><span class="chip-btn"><svg><use href="#i-cal"/></svg>01/12 – 31/12</span><span class="chip-btn"><svg><use href="#i-dl"/></svg>PDF</span><span class="chip-btn"><svg><use href="#i-dl"/></svg>Excel</span></div></div>
+    <div class="content">
+     <div class="panel">
+      <table>
+       <thead><tr><th>Dia</th><th>Entrada</th><th>Saída alm.</th><th>Volta alm.</th><th>Saída</th><th>Trabalhado</th><th>Saldo</th><th>Ocorrência</th><th></th></tr></thead>
+       <tbody>
+        <tr><td>Seg 01</td><td class="mono">07:58</td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono">17:42</td><td class="mono">8:44</td><td style="color:var(--ok)">+0:04</td><td></td><td><span class="chip-btn"><svg><use href="#i-edit"/></svg></span></td></tr>
+        <tr><td>Ter 02</td><td class="mono">08:14</td><td class="mono">12:05</td><td class="mono">13:05</td><td class="mono">17:40</td><td class="mono">8:26</td><td style="color:var(--err)">-0:14</td><td><span class="pill warn">Atraso</span></td><td><span class="chip-btn"><svg><use href="#i-edit"/></svg></span></td></tr>
+        <tr style="background:#FFFCF7"><td>Qua 03</td><td class="mono">07:55</td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono miss">--:--</td><td class="mono">—</td><td>—</td><td><span class="pill err">Falta saída</span> <span class="pill warn">Justificativa</span></td><td><span class="chip-btn gold"><svg><use href="#i-edit"/></svg>Ajustar</span></td></tr>
+        <tr><td>Qui 04</td><td class="mono">07:59</td><td class="mono">12:01</td><td class="mono">13:01</td><td class="mono edited">18:30*</td><td class="mono">9:31</td><td style="color:var(--ok)">+0:51</td><td><span class="pill info">Ajustado</span></td><td><span class="chip-btn"><svg><use href="#i-edit"/></svg></span></td></tr>
+        <tr><td>Sex 05</td><td class="mono muted" colspan="4" style="font-weight:400">Atestado médico (anexo)</td><td class="mono">8:40</td><td>0:00</td><td><span class="pill gray">Abonado</span></td><td><span class="chip-btn"><svg><use href="#i-edit"/></svg></span></td></tr>
+        <tr><td>Seg 08</td><td class="mono">07:57</td><td class="mono">12:02</td><td class="mono">13:03</td><td class="mono muted">--:--</td><td class="mono">—</td><td>—</td><td><span class="pill ok">Em andamento</span></td><td><span class="chip-btn"><svg><use href="#i-edit"/></svg></span></td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="overlay">
+    <div class="modal">
+     <div class="modal-h"><svg width="22" height="22" style="color:var(--gold)"><use href="#i-edit"/></svg><h3>Ajustar marcação</h3><span class="small muted" style="margin-left:auto">Paula Bastos · Qua 03/12</span></div>
+     <div class="modal-b">
+      <div class="two">
+       <div class="field light"><label>Marcação</label><div class="select">Saída <span class="muted">▾</span></div></div>
+       <div class="field light"><label>Horário original</label><div class="input-d" style="background:#F6F8FA;color:var(--err)">não registrado</div></div>
+      </div>
+      <div class="two">
+       <div class="field light"><label>Novo horário</label><div class="input-d focus"><svg width="16" height="16" style="color:var(--muted)"><use href="#i-clock"/></svg><b>17:45</b></div></div>
+       <div class="field light"><label>Motivo do ajuste</label><div class="select">Esquecimento <span class="muted">▾</span></div></div>
+      </div>
+      <div class="field light"><label>Observação (obrigatória)</label><div class="textarea">Funcionária justificou: bateria acabou. Confirmado com o supervisor.</div></div>
+      <div class="note warn"><svg><use href="#i-shield"/></svg><span>O registro original <b>não é apagado</b>. O ajuste fica gravado no histórico com seu usuário, data, hora e IP, e a funcionária é notificada.</span></div>
+     </div>
+     <div class="modal-f"><span class="chip-btn" style="height:40px;padding:0 18px">Cancelar</span><span class="chip-btn gold" style="height:40px;padding:0 18px"><svg><use href="#i-check"/></svg>Salvar ajuste</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 10 JUSTIFICATIVAS -->
+ <div class="shot" id="s10">
+  <div class="shot-label"><span>10</span>Admin: análise de justificativas</div>
+  <div class="desk">
+   <aside class="side">
+    <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Administração</small></div></div>
+    <div class="nav"><svg><use href="#i-grid"/></svg>Painel</div>
+    <div class="nav"><svg><use href="#i-clock"/></svg>Espelho de ponto</div>
+    <div class="nav on"><svg><use href="#i-msg"/></svg>Justificativas<span class="badge">4</span></div>
+    <div class="nav"><svg><use href="#i-hourglass"/></svg>Banco de horas</div>
+    <div class="nav"><svg><use href="#i-chart"/></svg>Relatórios</div>
+    <div class="nav-h">Cadastros</div>
+    <div class="nav"><svg><use href="#i-users"/></svg>Funcionários</div>
+    <div class="nav"><svg><use href="#i-cal"/></svg>Jornadas e feriados</div>
+    <div class="nav"><svg><use href="#i-pin"/></svg>Locais (cerca virtual)</div>
+    <div class="nav-h">Segurança</div>
+    <div class="nav"><svg><use href="#i-shield"/></svg>Log de acessos</div>
+    <div class="nav"><svg><use href="#i-db"/></svg>Backup</div>
+    <div class="nav"><svg><use href="#i-gear"/></svg>Configurações</div>
+    <div class="side-foot"><div class="avatar">AD</div><div style="font-size:13px"><div style="color:#fff;font-weight:500">Administrador</div><div style="color:#8f9bab;font-size:11px">admin@orga</div></div></div>
+   </aside>
+   <div class="main">
+    <div class="topbar"><div><div class="crumb">Pendências</div><h1>Justificativas</h1></div><div style="margin-left:auto;display:flex;gap:8px"><span class="pill" style="background:var(--navy);color:#fff;padding:8px 14px">Pendentes · 4</span><span class="pill gray" style="padding:8px 14px">Aprovadas</span><span class="pill gray" style="padding:8px 14px">Recusadas</span></div></div>
+    <div class="content" style="flex-direction:row;gap:20px">
+     <div class="panel" style="width:460px;flex:none">
+      <div style="display:flex;flex-direction:column">
+       <div style="padding:16px 18px;border-bottom:1px solid var(--line);border-left:4px solid var(--gold);background:#FFFCF7"><div style="display:flex;justify-content:space-between"><b>Paula Bastos</b><span class="small muted">há 2 h</span></div><div style="font-size:13px;color:#5b6675;margin-top:4px">Qua 03/12 · Falta saída · Esqueci de marcar</div></div>
+       <div style="padding:16px 18px;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><b>Rafael Moreira</b><span class="small muted">há 3 h</span></div><div style="font-size:13px;color:#5b6675;margin-top:4px">Seg 08/12 · Fora da área · Serviço externo</div></div>
+       <div style="padding:16px 18px;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><b>Juliana Souza</b><span class="small muted">ontem</span></div><div style="font-size:13px;color:#5b6675;margin-top:4px">Ter 02/12 · Atraso · Trânsito na BR-040</div></div>
+       <div style="padding:16px 18px"><div style="display:flex;justify-content:space-between"><b>Ana Lima</b><span class="small muted">ontem</span></div><div style="font-size:13px;color:#5b6675;margin-top:4px">Sex 05/12 · Atestado médico · 1 anexo</div></div>
+      </div>
+     </div>
+     <div class="panel" style="flex:1">
+      <div class="panel-h"><div class="who"><div class="avatar n" style="width:42px;height:42px">PB</div><div><b style="font-size:17px">Paula Bastos</b><span class="small muted">Suporte TI · CPF ***.456.789-**</span></div></div><div class="r"><span class="pill warn"><span class="dot"></span>Pendente</span></div></div>
+      <div style="padding:20px 22px;display:flex;flex-direction:column;gap:18px">
+       <div class="two" style="grid-template-columns:repeat(4,1fr)">
+        <div><div class="small muted">Dia</div><b>Qua 03/12/2026</b></div>
+        <div><div class="small muted">Ocorrência</div><b style="color:var(--err)">Falta saída</b></div>
+        <div><div class="small muted">Tipo</div><b>Esqueci de marcar</b></div>
+        <div><div class="small muted">Horário sugerido</div><b class="mono">Saída 17:45</b></div>
+       </div>
+       <div><div class="small muted" style="margin-bottom:6px">Descrição da funcionária</div><div class="textarea" style="background:#FAFBFC">Saí às 17:45, mas a bateria do celular acabou antes de marcar a saída.</div></div>
+       <div><div class="small muted" style="margin-bottom:6px">Marcações do dia</div>
+        <div style="display:flex;gap:10px">
+         <span class="pill gray" style="padding:8px 12px">Entrada <b class="mono" style="margin-left:6px">07:55</b></span>
+         <span class="pill gray" style="padding:8px 12px">Saída alm. <b class="mono" style="margin-left:6px">12:00</b></span>
+         <span class="pill gray" style="padding:8px 12px">Volta alm. <b class="mono" style="margin-left:6px">13:00</b></span>
+         <span class="pill err" style="padding:8px 12px">Saída <b class="mono" style="margin-left:6px;color:var(--err)">--:--</b></span>
+        </div>
+       </div>
+       <div class="field light"><label>Resposta ao funcionário</label><div class="textarea" style="min-height:70px"><span class="muted">Escreva uma resposta (obrigatória ao recusar)…</span></div></div>
+       <label style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:20px;height:20px;border-radius:5px;background:var(--gold);display:grid;place-items:center"><svg width="14" height="14" style="color:var(--deep)"><use href="#i-check"/></svg></span>Ao aprovar, lançar a saída às <b class="mono">17:45</b> no espelho (gera ajuste auditado)</label>
+       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px"><span class="chip-btn" style="height:42px;padding:0 18px;color:var(--err);border-color:#F0C9C5"><svg><use href="#i-x"/></svg>Recusar</span><span class="chip-btn gold" style="height:42px;padding:0 22px"><svg><use href="#i-check"/></svg>Aprovar</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 11 BACKUP -->
+ <div class="shot" id="s11">
+  <div class="shot-label"><span>11</span>Admin: backup semanal para HD, pendrive ou PC</div>
+  <div class="desk">
+   <aside class="side">
+    <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Administração</small></div></div>
+    <div class="nav"><svg><use href="#i-grid"/></svg>Painel</div>
+    <div class="nav"><svg><use href="#i-clock"/></svg>Espelho de ponto</div>
+    <div class="nav"><svg><use href="#i-msg"/></svg>Justificativas<span class="badge">4</span></div>
+    <div class="nav"><svg><use href="#i-hourglass"/></svg>Banco de horas</div>
+    <div class="nav"><svg><use href="#i-chart"/></svg>Relatórios</div>
+    <div class="nav-h">Cadastros</div>
+    <div class="nav"><svg><use href="#i-users"/></svg>Funcionários</div>
+    <div class="nav"><svg><use href="#i-cal"/></svg>Jornadas e feriados</div>
+    <div class="nav"><svg><use href="#i-pin"/></svg>Locais (cerca virtual)</div>
+    <div class="nav-h">Segurança</div>
+    <div class="nav"><svg><use href="#i-shield"/></svg>Log de acessos</div>
+    <div class="nav on"><svg><use href="#i-db"/></svg>Backup</div>
+    <div class="nav"><svg><use href="#i-gear"/></svg>Configurações</div>
+    <div class="side-foot"><div class="avatar">AD</div><div style="font-size:13px"><div style="color:#fff;font-weight:500">Administrador</div><div style="color:#8f9bab;font-size:11px">admin@orga</div></div></div>
+   </aside>
+   <div class="main">
+    <div class="topbar"><div><div class="crumb">Segurança</div><h1>Backup dos pontos</h1></div></div>
+    <div class="content">
+     <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px">
+      <div class="panel" style="background:linear-gradient(150deg,var(--deep),var(--navy));border:none;color:#fff;padding:26px 28px;gap:16px">
+       <div style="display:flex;align-items:center;gap:10px"><span class="pill" style="background:rgba(206,160,108,.18);color:var(--gold)">Semana 50</span><span style="color:#aab6c5;font-size:13px">segunda 01/12 a domingo 07/12/2026</span></div>
+       <div class="cond" style="font-size:30px;font-weight:700">Gerar backup da semana</div>
+       <div style="color:#c3cdd9;font-size:14px;line-height:1.5;max-width:520px">Inclui todas as marcações, ajustes, justificativas e anexos da semana. O arquivo é baixado para o computador e você escolhe onde salvar: HD externo, pendrive ou uma pasta do PC.</div>
+       <div style="display:flex;gap:12px;margin-top:6px">
+        <div style="flex:1;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.05)"><div style="font-size:12px;color:#8f9bab">Marcações</div><div class="cond" style="font-size:24px;font-weight:700">412</div></div>
+        <div style="flex:1;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.05)"><div style="font-size:12px;color:#8f9bab">Ajustes</div><div class="cond" style="font-size:24px;font-weight:700">7</div></div>
+        <div style="flex:1;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.05)"><div style="font-size:12px;color:#8f9bab">Justificativas</div><div class="cond" style="font-size:24px;font-weight:700">9</div></div>
+        <div style="flex:1;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.05)"><div style="font-size:12px;color:#8f9bab">Tamanho</div><div class="cond" style="font-size:24px;font-weight:700">1,8 MB</div></div>
+       </div>
+       <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+        <button class="btn btn-gold" style="width:auto;padding:0 26px;white-space:nowrap;flex:none"><svg width="20" height="20"><use href="#i-dl"/></svg>Baixar backup (.zip)</button>
+        <span style="font-size:13px;color:#aab6c5">orga-ponto_2026-S50.zip · CSV + PDF + JSON + verificação SHA-256</span>
+       </div>
+      </div>
+      <div class="panel" style="padding:22px 24px;gap:14px">
+       <h3 style="color:var(--navy);font-size:17px">Onde salvar</h3>
+       <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:12px;align-items:center;border:2px solid var(--gold);background:#FFFCF7;border-radius:12px;padding:12px 14px"><svg width="26" height="26" style="color:var(--navy)"><use href="#i-hd"/></svg><div><b>HD externo</b><div class="small muted">Recomendado: guarde fora da empresa</div></div></div>
+        <div style="display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px"><svg width="26" height="26" style="color:var(--navy)"><use href="#i-usb"/></svg><div><b>Pendrive</b><div class="small muted">Escolha a unidade na janela “Salvar como”</div></div></div>
+        <div style="display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px"><svg width="26" height="26" style="color:var(--navy)"><use href="#i-pc"/></svg><div><b>Este computador</b><div class="small muted">Pasta Documentos › Backups Ponto</div></div></div>
+       </div>
+       <div class="note info"><svg><use href="#i-bell"/></svg><span>Lembrete toda <b>sexta às 17:00</b> se o backup da semana não tiver sido baixado.</span></div>
+      </div>
+     </div>
+     <div class="panel" style="flex:1">
+      <div class="panel-h"><h3>Histórico de backups</h3><div class="r"><span class="chip-btn"><svg><use href="#i-dl"/></svg>Backup completo (todo o período)</span></div></div>
+      <table>
+       <thead><tr><th>Semana</th><th>Período</th><th>Gerado em</th><th>Por</th><th>Registros</th><th>Verificação</th><th></th></tr></thead>
+       <tbody>
+        <tr><td><b>S49</b></td><td>24/11 – 30/11</td><td>28/11/2026 17:12</td><td>Administrador</td><td>398</td><td><span class="pill ok"><svg width="12" height="12"><use href="#i-check"/></svg>SHA-256 ok</span></td><td><span class="chip-btn"><svg><use href="#i-dl"/></svg>Baixar de novo</span></td></tr>
+        <tr><td><b>S48</b></td><td>17/11 – 23/11</td><td>21/11/2026 17:30</td><td>Administrador</td><td>405</td><td><span class="pill ok"><svg width="12" height="12"><use href="#i-check"/></svg>SHA-256 ok</span></td><td><span class="chip-btn"><svg><use href="#i-dl"/></svg>Baixar de novo</span></td></tr>
+        <tr><td><b>S47</b></td><td>10/11 – 16/11</td><td>14/11/2026 16:58</td><td>Administrador</td><td>389</td><td><span class="pill ok"><svg width="12" height="12"><use href="#i-check"/></svg>SHA-256 ok</span></td><td><span class="chip-btn"><svg><use href="#i-dl"/></svg>Baixar de novo</span></td></tr>
+        <tr><td><b>S46</b></td><td>03/11 – 09/11</td><td style="color:var(--err)">não gerado</td><td>—</td><td>401</td><td><span class="pill err">Pendente</span></td><td><span class="chip-btn gold"><svg><use href="#i-dl"/></svg>Gerar agora</span></td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 12 LOG DE ACESSOS -->
+ <div class="shot" id="s12">
+  <div class="shot-label"><span>12</span>Admin: log de acessos e auditoria</div>
+  <div class="desk">
+   <aside class="side">
+    <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Administração</small></div></div>
+    <div class="nav"><svg><use href="#i-grid"/></svg>Painel</div>
+    <div class="nav"><svg><use href="#i-clock"/></svg>Espelho de ponto</div>
+    <div class="nav"><svg><use href="#i-msg"/></svg>Justificativas<span class="badge">4</span></div>
+    <div class="nav"><svg><use href="#i-hourglass"/></svg>Banco de horas</div>
+    <div class="nav"><svg><use href="#i-chart"/></svg>Relatórios</div>
+    <div class="nav-h">Cadastros</div>
+    <div class="nav"><svg><use href="#i-users"/></svg>Funcionários</div>
+    <div class="nav"><svg><use href="#i-cal"/></svg>Jornadas e feriados</div>
+    <div class="nav"><svg><use href="#i-pin"/></svg>Locais (cerca virtual)</div>
+    <div class="nav-h">Segurança</div>
+    <div class="nav on"><svg><use href="#i-shield"/></svg>Log de acessos</div>
+    <div class="nav"><svg><use href="#i-db"/></svg>Backup</div>
+    <div class="nav"><svg><use href="#i-gear"/></svg>Configurações</div>
+    <div class="side-foot"><div class="avatar">AD</div><div style="font-size:13px"><div style="color:#fff;font-weight:500">Administrador</div><div style="color:#8f9bab;font-size:11px">admin@orga</div></div></div>
+   </aside>
+   <div class="main">
+    <div class="topbar"><div><div class="crumb">Segurança</div><h1>Log de acessos e auditoria</h1></div><div style="margin-left:auto;display:flex;gap:8px"><span class="chip-btn"><svg><use href="#i-cal"/></svg>Hoje</span><span class="chip-btn"><svg><use href="#i-filter"/></svg>Todos os eventos</span><span class="chip-btn"><svg><use href="#i-dl"/></svg>Exportar CSV</span></div></div>
+    <div class="content">
+     <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi"><div class="k">Logins hoje</div><div class="v">23</div></div>
+      <div class="kpi"><div class="k">Senhas incorretas</div><div class="v" style="color:var(--warn)">4</div><div class="d muted">1 conta bloqueada por 15 min</div></div>
+      <div class="kpi"><div class="k">Fora da área</div><div class="v" style="color:var(--err)">1</div></div>
+      <div class="kpi"><div class="k">Ajustes do admin</div><div class="v" style="color:var(--info)">2</div></div>
+     </div>
+     <div class="panel" style="flex:1">
+      <table>
+       <thead><tr><th>Data / hora</th><th>Usuário</th><th>Evento</th><th>Detalhe</th><th>Aparelho</th><th>IP</th><th>Localização</th></tr></thead>
+       <tbody>
+        <tr><td class="mono" style="font-weight:400">08/12 13:03:12</td><td>Paula Bastos</td><td><span class="pill ok">Marcação</span></td><td>Volta do almoço</td><td>iPhone · Safari</td><td>177.12.x.x</td><td>Na área · 22 m</td></tr>
+        <tr><td class="mono" style="font-weight:400">08/12 12:41:05</td><td>Administrador</td><td><span class="pill info">Ajuste</span></td><td>Qua 03/12 · Saída <s class="muted">vazio</s> → 17:45</td><td>Windows · Chrome</td><td>192.168.0.10</td><td>—</td></tr>
+        <tr><td class="mono" style="font-weight:400">08/12 12:10:44</td><td>Rafael Moreira</td><td><span class="pill ok">Marcação</span></td><td>Saída do almoço</td><td>Android · Chrome</td><td>189.40.x.x</td><td>Na área · 61 m</td></tr>
+        <tr><td class="mono" style="font-weight:400">08/12 08:16:02</td><td>Rafael Moreira</td><td><span class="pill ok">Login + entrada</span></td><td>Entrada automática</td><td>Android · Chrome</td><td>189.40.x.x</td><td>Na área · 40 m</td></tr>
+        <tr style="background:#FFF7F6"><td class="mono" style="font-weight:400">08/12 08:12:37</td><td>Rafael Moreira</td><td><span class="pill err">Bloqueado</span></td><td>Tentativa fora da área</td><td>Android · Chrome</td><td>189.40.x.x</td><td style="color:var(--err)">2,4 km da sede</td></tr>
+        <tr><td class="mono" style="font-weight:400">08/12 08:05:19</td><td>CPF ***.111.222-**</td><td><span class="pill warn">Senha incorreta</span></td><td>3ª tentativa → bloqueio 15 min</td><td>Android · Chrome</td><td>201.17.x.x</td><td>—</td></tr>
+        <tr><td class="mono" style="font-weight:400">08/12 07:57:03</td><td>Paula Bastos</td><td><span class="pill ok">Login + entrada</span></td><td>Entrada automática</td><td>iPhone · Safari</td><td>177.12.x.x</td><td>Na área · 18 m</td></tr>
+        <tr><td class="mono" style="font-weight:400">08/12 07:40:51</td><td>Administrador</td><td><span class="pill gray">Login admin</span></td><td>Painel administrativo</td><td>Windows · Chrome</td><td>192.168.0.10</td><td>—</td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- 13 FUNCIONÁRIOS / CERCA -->
+ <div class="shot" id="s13">
+  <div class="shot-label"><span>13</span>Admin: locais e cerca virtual</div>
+  <div class="desk">
+   <aside class="side">
+    <div class="logo"><div class="logo-mark"><b>OT</b></div><div class="logo-txt">Orga Ponto<small>Administração</small></div></div>
+    <div class="nav"><svg><use href="#i-grid"/></svg>Painel</div>
+    <div class="nav"><svg><use href="#i-clock"/></svg>Espelho de ponto</div>
+    <div class="nav"><svg><use href="#i-msg"/></svg>Justificativas<span class="badge">4</span></div>
+    <div class="nav"><svg><use href="#i-hourglass"/></svg>Banco de horas</div>
+    <div class="nav"><svg><use href="#i-chart"/></svg>Relatórios</div>
+    <div class="nav-h">Cadastros</div>
+    <div class="nav"><svg><use href="#i-users"/></svg>Funcionários</div>
+    <div class="nav"><svg><use href="#i-cal"/></svg>Jornadas e feriados</div>
+    <div class="nav on"><svg><use href="#i-pin"/></svg>Locais (cerca virtual)</div>
+    <div class="nav-h">Segurança</div>
+    <div class="nav"><svg><use href="#i-shield"/></svg>Log de acessos</div>
+    <div class="nav"><svg><use href="#i-db"/></svg>Backup</div>
+    <div class="nav"><svg><use href="#i-gear"/></svg>Configurações</div>
+    <div class="side-foot"><div class="avatar">AD</div><div style="font-size:13px"><div style="color:#fff;font-weight:500">Administrador</div><div style="color:#8f9bab;font-size:11px">admin@orga</div></div></div>
+   </aside>
+   <div class="main">
+    <div class="topbar"><div><div class="crumb">Cadastros</div><h1>Locais permitidos</h1></div><div style="margin-left:auto"><span class="chip-btn gold" style="height:40px;padding:0 16px">+ Novo local</span></div></div>
+    <div class="content" style="flex-direction:row">
+     <div class="panel" style="flex:1;padding:16px;gap:12px">
+      <div class="map" style="flex:1">
+       <div class="road" style="left:-10px;right:-10px;top:330px;height:34px"></div>
+       <div class="road" style="top:-10px;bottom:-10px;left:480px;width:34px"></div>
+       <div class="road" style="left:-10px;right:-10px;top:120px;height:18px;transform:rotate(-8deg)"></div>
+       <div class="fence" style="left:330px;top:200px;width:300px;height:300px"></div>
+       <div class="pin" style="left:466px;top:320px;width:34px;height:34px"></div>
+       <div style="position:absolute;left:520px;top:290px;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12)"><b>Sede Petrópolis</b><div class="muted small">Raio 150 m</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px"><span class="small muted" style="width:120px">Raio permitido</span><div class="bar" style="flex:1;height:6px"><i style="width:30%"></i></div><b class="mono">150 m</b></div>
+     </div>
+     <div style="width:420px;display:flex;flex-direction:column;gap:20px">
+      <div class="panel" style="padding:20px;gap:14px">
+       <h3 style="color:var(--navy);font-size:17px">Sede Petrópolis</h3>
+       <div class="field light"><label>Endereço</label><div class="input-d">Petrópolis – RJ</div></div>
+       <div class="two"><div class="field light"><label>Latitude</label><div class="input-d">-22.5050</div></div><div class="field light"><label>Longitude</label><div class="input-d">-43.1790</div></div></div>
+       <div class="two"><div class="field light"><label>Raio (metros)</label><div class="input-d focus">150</div></div><div class="field light"><label>Precisão mínima do GPS</label><div class="input-d">100 m</div></div></div>
+       <span class="chip-btn" style="justify-content:center;height:40px"><svg><use href="#i-pin"/></svg>Usar minha localização atual</span>
+      </div>
+      <div class="panel" style="padding:20px;gap:12px">
+       <h3 style="color:var(--navy);font-size:17px">Regras</h3>
+       <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">Exigir localização ativa<span style="width:42px;height:24px;border-radius:99px;background:var(--ok);position:relative"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+       <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">Bloquear marcação fora do raio<span style="width:42px;height:24px;border-radius:99px;background:var(--ok);position:relative"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+       <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">Permitir “externo” com justificativa<span style="width:42px;height:24px;border-radius:99px;background:var(--ok);position:relative"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+       <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">Tolerância de atraso<b class="mono">10 min</b></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+</div>
+<script>
+ const q=new URLSearchParams(location.search).get('s');
+ if(q){document.body.classList.add('single');const el=document.getElementById(q);if(el)el.classList.add('on');}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Ambiente e segredos
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Uploads e backups locais
+uploads/
+backups/
+*.sql
+*.zip
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
