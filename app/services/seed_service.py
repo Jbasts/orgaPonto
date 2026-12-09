@@ -12,8 +12,10 @@ from app.utils import cpf as cpf_util
 
 NOME_JORNADA = "Padrão 08:00-17:40"
 NOME_LOCAL = "Sede Petrópolis"
-# Centro de Petrópolis: AJUSTAR para as coordenadas reais da empresa (tela de locais).
-LAT_SEDE, LNG_SEDE = -22.5112, -43.1779
+ENDERECO_SEDE = "Rua Teresa, 156 - Lj 20 - Centro, Petrópolis - RJ, 25625-018"
+# Aproximado (trecho da Rua Teresa no Centro, OpenStreetMap). Refinar na loja pela
+# tela de locais ("Usar minha localização atual") antes de liberar o ponto.
+LAT_SEDE, LNG_SEDE = -22.5148, -43.1753
 
 
 class SeedErro(Exception):
@@ -36,7 +38,7 @@ def _local_sede() -> Local:
     if existente:
         return existente
     return LocalRepository.adicionar(Local(
-        nome=NOME_LOCAL, endereco="Petrópolis - RJ", latitude=LAT_SEDE, longitude=LNG_SEDE,
+        nome=NOME_LOCAL, endereco=ENDERECO_SEDE, latitude=LAT_SEDE, longitude=LNG_SEDE,
         raio_metros=150, precisao_maxima_metros=100, ativo=True,
     ))
 
