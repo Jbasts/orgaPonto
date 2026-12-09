@@ -46,6 +46,36 @@ class ResultadoDia:
         return bool(self.faltando) and len(self.faltando) < len(ORDEM)
 
 
+def parametros_de(jornada: object | None) -> ParametrosJornada:
+    """Converte a entidade Jornada (ou None = padrão) em parâmetros de cálculo."""
+    if jornada is None:
+        return ParametrosJornada()
+    return ParametrosJornada(
+        entrada=jornada.entrada, saida_almoco=jornada.saida_almoco,
+        volta_almoco=jornada.volta_almoco, saida=jornada.saida,
+        intervalo_min_minutos=jornada.intervalo_min_minutos,
+        dias_semana=frozenset(int(d) for d in jornada.dias_semana.split(",") if d.strip()),
+        tolerancia_marcacao_min=jornada.tolerancia_marcacao_min,
+        tolerancia_dia_min=jornada.tolerancia_dia_min,
+    )
+
+
+def situacao_marcacao(p: ParametrosJornada, dia: date, tipo: T, hora: time) -> tuple[str, str]:
+    """Texto curto para a tela de confirmação e o tom (ok, warn, info)."""
+    if dia.isoweekday() not in p.dias_semana:
+        return "Fora dos dias da jornada (conta como extra)", "info"
+    variacao = variacoes(p, {tipo: hora})[tipo]
+    if abs(variacao) <= p.tolerancia_marcacao_min:
+        return f"No horário (tolerância de {p.tolerancia_marcacao_min} min)", "ok"
+    atrasado = variacao < 0 and tipo in (T.ENTRADA, T.VOLTA_ALMOCO)
+    if atrasado:
+        return f"Atraso de {formatar_minutos(-variacao)}", "warn"
+    if variacao < 0:
+        return f"Antes do horário ({formatar_minutos(-variacao)})", "warn"
+    rotulo = "Antecipada" if tipo in (T.ENTRADA, T.VOLTA_ALMOCO) else "Depois do horário"
+    return f"{rotulo} ({formatar_minutos(variacao)})", "info"
+
+
 def _min(t: time) -> int:
     return t.hour * 60 + t.minute
 

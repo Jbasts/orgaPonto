@@ -1,5 +1,5 @@
 from collections.abc import Iterator
-from datetime import date
+from datetime import date, datetime, timezone
 
 import pytest
 from flask import Flask
@@ -10,6 +10,7 @@ from app import create_app
 from app.entities import Funcionario, Jornada, Local
 from app.entities.enums import Perfil
 from app.extensions import db
+from app.services import email_service, senha_service
 
 
 @pytest.fixture(scope="session")
@@ -19,7 +20,14 @@ def app() -> Iterator[Flask]:
     with app.app_context():
         db.drop_all()
         db.create_all()
-        yield app
+    yield app
+
+
+@pytest.fixture(autouse=True)
+def contexto_app(app: Flask) -> Iterator[None]:
+    """Contexto novo por teste (o usuário logado não vaza entre testes)."""
+    with app.app_context():
+        yield
         db.session.remove()
 
 
@@ -38,17 +46,38 @@ def banco(app: Flask) -> Iterator[None]:
     db.session.commit()
 
 
-@pytest.fixture
-def funcionario(banco: None) -> Funcionario:
-    jornada = Jornada(nome="Padrão")
-    local = Local(nome="Sede", latitude=-22.5148, longitude=-43.1753)
+SENHA = "Segura123"
+SEDE = {"latitude": -22.5148, "longitude": -43.1753, "precisao": 20}
+LONGE = {"latitude": -22.5200, "longitude": -43.1753, "precisao": 20}  # ~580 m
+
+
+def criar_funcionario(
+    cpf: str = "52998224725", perfil: Perfil = Perfil.FUNCIONARIO, primeiro_acesso: bool = False,
+    email: str = "maria@exemplo.com.br",
+) -> Funcionario:
+    jornada = db.session.scalar(db.select(Jornada)) or Jornada(nome="Padrão")
+    local = db.session.scalar(db.select(Local)) or Local(
+        nome="Sede", latitude=SEDE["latitude"], longitude=SEDE["longitude"],
+        raio_metros=150, precisao_maxima_metros=100, ativo=True,
+    )
     db.session.add_all([jornada, local])
     db.session.flush()
     f = Funcionario(
-        nome="Maria da Silva", cpf="52998224725", data_nascimento=date(1990, 5, 20),
-        email="maria@exemplo.com.br", senha_hash="x", perfil=Perfil.FUNCIONARIO,
-        setor="Suporte", jornada_id=jornada.id, local_id=local.id,
+        nome="Maria da Silva", cpf=cpf, data_nascimento=date(1990, 5, 20), email=email,
+        senha_hash=senha_service.gerar_hash(SENHA), perfil=perfil, setor="Suporte",
+        jornada_id=jornada.id, local_id=local.id, trocar_senha=primeiro_acesso,
+        aceite_lgpd_em=None if primeiro_acesso else datetime.now(timezone.utc),
     )
     db.session.add(f)
     db.session.commit()
     return f
+
+
+@pytest.fixture
+def funcionario(banco: None) -> Funcionario:
+    return criar_funcionario()
+
+
+@pytest.fixture(autouse=True)
+def limpar_caixa_saida() -> None:
+    email_service.caixa_saida.clear()

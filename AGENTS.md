@@ -6,12 +6,14 @@ Instruções permanentes para o Codex. Coloque este arquivo na raiz do projeto.
 Sistema de ponto eletrônico web (PWA) da Orga Tecnologia. Funcionário marca o ponto pelo celular (Android/iPhone, navegador) só com localização ativa e dentro da área da empresa. O admin acompanha, ajusta horários, aprova justificativas, vê o log de acessos e baixa o backup semanal.
 
 ## Stack (não trocar sem pedir)
-- Python 3.12, Flask 3 (app factory + Blueprints), Jinja2 para as telas
+- Python 3.14, Flask 3 (app factory + Blueprints) servindo uma **API JSON** em `/api/*`
 - SQLAlchemy 2.0 (estilo tipado `Mapped[...]`) + Alembic (via Flask-Migrate)
-- PostgreSQL: local em desenvolvimento, Neon em produção (só muda `DATABASE_URL`)
+- PostgreSQL 13 local em desenvolvimento (testes no banco `orga_ponto_teste`), Neon em produção (só muda `DATABASE_URL`)
 - psycopg 3, Flask-Login, Flask-WTF (CSRF), Flask-Limiter, argon2-cffi para senhas
 - openpyxl (Excel), reportlab (PDF), pytest para testes
-- Front: HTML + CSS próprio (sem framework pesado) + JavaScript puro. Fontes Roboto e Roboto Condensed.
+- Front: **React (Vite, JavaScript/JSX) + React Router** em `frontend/`, CSS próprio (sem framework de UI). Fontes Roboto e Roboto Condensed (@fontsource, sem CDN).
+  - Dev: `npm run dev` (Vite na 5173, faz proxy de `/api` para o Flask na 5000).
+  - Produção: `npm run build` gera `frontend/dist`, servido pelo próprio Flask (mesma origem: cookie de sessão + CSRF no cabeçalho `X-CSRFToken`).
 
 ## Arquitetura MVC em camadas (obrigatório)
 ```
@@ -22,15 +24,18 @@ app/
   entities/            # modelos SQLAlchemy (somente dados, sem regra de negócio)
   repositories/        # ÚNICO lugar com queries ao banco
   services/            # regras de negócio (ponto, geofence, jornada, backup, auditoria)
-  controllers/         # recebem a request, chamam services, devolvem template/JSON
+  controllers/         # recebem a request, chamam services, devolvem JSON
   routes/              # Blueprints: registram URLs → funções dos controllers
-  templates/           # Jinja (base_mobile.html, base_admin.html, ...)
-  static/              # css/, js/, img/ (logo), manifest.json, service-worker.js
   utils/               # cpf.py, datas.py, geo.py
 migrations/
 tests/
+frontend/              # React (Vite)
+  src/pages/           # telas (Login, EntradaOk, Hoje, ... e admin/)
+  src/components/      # componentes reutilizáveis
+  src/api.js           # fetch com CSRF; única porta de acesso à API
+  public/              # logo, manifest.json, service-worker
 ```
-Regras: controller nunca faz query; repository nunca tem regra de negócio; service nunca lê `request`.
+Regras: controller nunca faz query; repository nunca tem regra de negócio; service nunca lê `request`; o React nunca decide regra de negócio (horário, distância, ordem): só mostra o que a API devolve.
 
 ## Identidade visual
 - Azul-marinho `#263A4E`, azul `#334F6C`, fundo escuro `#0E1424`, dourado `#CEA06C`

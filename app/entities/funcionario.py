@@ -1,5 +1,6 @@
 from datetime import date, datetime
 
+from flask_login import UserMixin
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -8,7 +9,7 @@ from app.entities.tipos import coluna_criado_em, coluna_enum
 from app.extensions import db
 
 
-class Funcionario(db.Model):
+class Funcionario(UserMixin, db.Model):
     __tablename__ = "funcionarios"
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -41,3 +42,11 @@ class Funcionario(db.Model):
     bloqueado_ate: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     aceite_lgpd_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     criado_em: Mapped[datetime] = coluna_criado_em()
+
+    @property
+    def is_active(self) -> bool:  # Flask-Login
+        return self.ativo
+
+    @property
+    def is_admin(self) -> bool:
+        return self.perfil == Perfil.ADMIN
