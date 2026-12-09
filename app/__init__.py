@@ -17,6 +17,10 @@ def create_app(nome_config: str | None = None) -> Flask:
     csrf.init_app(app)
     limiter.init_app(app)
 
+    from app import entities  # noqa: F401  (registra os modelos para o Alembic)
+    from app.comandos import registrar_comandos
+
+    registrar_comandos(app)
     _registrar_blueprints(app)
     return app
 
