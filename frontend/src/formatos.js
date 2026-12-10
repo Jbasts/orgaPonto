@@ -12,6 +12,18 @@ export function duracao(minutos) {
   return `${Math.floor(total / 60)}h${String(total % 60).padStart(2, "0")}`;
 }
 
+// 524 → "8:44" (horas do dia, sem zero à esquerda)
+export function horas(minutos) {
+  const total = Math.abs(Math.round(minutos));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+// "2026-12-03" → "03/12/2026"
+export function dataBr(iso) {
+  const [a, m, d] = iso.split("-");
+  return `${d}/${m}/${a}`;
+}
+
 export const ICONE_TIPO = {
   ENTRADA: "in",
   SAIDA_ALMOCO: "food",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import { useLocalizacao } from "../hooks/useLocalizacao.js";
@@ -21,7 +21,14 @@ export const MARCACOES = [
   ["SAIDA", "Saída"],
 ];
 
-// Tela 07 (o anexo de foto/PDF entra no passo 8).
+const ACEITOS = "image/jpeg,image/png,image/webp,application/pdf";
+const LIMITE_BYTES = 5 * 1024 * 1024;
+
+function tamanhoLegivel(bytes) {
+  return bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+// Tela 07: nova justificativa (com anexo opcional).
 export default function NovaJustificativa() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -33,31 +40,63 @@ export default function NovaJustificativa() {
   const [form, setForm] = useState({
     data_referencia: "", categoria: categoriaInicial, tipo_marcacao: "", horario_sugerido: "", descricao: "",
   });
-  const [maxData, setMaxData] = useState("");
+  const [dia, setDia] = useState(null);
+  const [arquivo, setArquivo] = useState(null);
   const [erros, setErros] = useState([]);
   const [enviando, setEnviando] = useState(false);
   const [enviada, setEnviada] = useState(null);
+  const seletor = useRef(null);
 
-  useEffect(() => {
-    api.get("/justificativas/sugestao").then((s) => {
-      setMaxData(s.data);
+  // Situação do dia e sugestão do servidor (próxima marcação hoje; marcação que falta num dia passado).
+  const carregarDia = useCallback(async (data, inicial = false) => {
+    try {
+      const s = await api.get(`/justificativas/sugestao${data ? `?data=${data}` : ""}`);
+      setDia(s);
+      const hoje = s.data === s.hoje;
       setForm((f) => ({
         ...f,
-        data_referencia: params.get("data") || s.data,
-        tipo_marcacao: params.get("tipo") || s.tipo_marcacao || "",
-        horario_sugerido: externo ? s.horario : "",
+        data_referencia: s.data,
+        tipo_marcacao: (inicial && params.get("tipo")) || s.tipo_marcacao || "",
+        horario_sugerido: hoje && !externo ? "" : s.horario || "",
       }));
-    }).catch(() => {});
+    } catch {
+      /* o formulário continua utilizável */
+    }
   }, [params, externo]);
 
+  useEffect(() => {
+    carregarDia(params.get("data"), true);
+  }, [carregarDia, params]);
+
   const alterar = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target ? e.target.value : e }));
+
+  function escolherArquivo(e) {
+    const a = e.target.files?.[0];
+    e.target.value = "";
+    if (!a) return;
+    if (a.size > LIMITE_BYTES) {
+      setErros(["O anexo pode ter até 5 MB."]);
+      return;
+    }
+    setErros([]);
+    setArquivo(a);
+  }
 
   async function enviar(e) {
     e.preventDefault();
     setErros([]);
     setEnviando(true);
     try {
-      const r = await api.post("/justificativas", { ...form, ...(coords || {}) });
+      const campos = { ...form, ...(coords || {}) };
+      let r;
+      if (arquivo) {
+        const fd = new FormData();
+        Object.entries(campos).forEach(([k, v]) => v !== "" && v != null && fd.append(k, v));
+        fd.append("anexo", arquivo);
+        r = await api.enviar("/justificativas", fd);
+      } else {
+        r = await api.post("/justificativas", campos);
+      }
       setEnviada(r.mensagem);
     } catch (erro) {
       setErros(erro.dados.erros || [erro.message]);
@@ -75,8 +114,11 @@ export default function NovaJustificativa() {
         {externo && (
           <p className="texto-apoio">O ponto <b>não</b> foi marcado: o administrador lança o horário se aprovar.</p>
         )}
-        <div className="empurra espaco-g">
+        <div className="empurra espaco-g pilha" style={{ width: "100%" }}>
           <button className="btn btn-ouro" onClick={() => navigate("/", { replace: true })}>Ir para o meu ponto</button>
+          <button className="btn btn-contorno" onClick={() => navigate("/justificativas", { replace: true })}>
+            Ver minhas justificativas
+          </button>
         </div>
       </main>
     );
@@ -96,9 +138,15 @@ export default function NovaJustificativa() {
           <label htmlFor="dia">Dia</label>
           <div className="entrada">
             <Icone nome="cal" />
-            <input id="dia" type="date" max={maxData} value={form.data_referencia}
-              onChange={alterar("data_referencia")} />
+            <input id="dia" type="date" min={dia?.data_minima} max={dia?.hoje} value={form.data_referencia}
+              onChange={(e) => {
+                const v = e.target.value;
+                setForm((f) => ({ ...f, data_referencia: v }));
+                if (v) carregarDia(v);
+              }} />
+            {dia?.status_rotulo && <span className={`pilula ${dia.status_tom}`}>{dia.status_rotulo}</span>}
           </div>
+          {dia && <span className="dica">{dia.dia_semana}</span>}
         </div>
 
         <fieldset className="campo">
@@ -137,6 +185,21 @@ export default function NovaJustificativa() {
             placeholder={externo ? "Ex.: visita técnica no cliente X, das 8h às 12h." : "Conte o que aconteceu."}
             value={form.descricao} onChange={alterar("descricao")} />
         </div>
+
+        <input ref={seletor} type="file" accept={ACEITOS} hidden onChange={escolherArquivo} />
+        {arquivo ? (
+          <div className="anexo-escolhido">
+            <Icone nome="doc" />
+            <span className="anexo-nome">{arquivo.name}<small>{tamanhoLegivel(arquivo.size)}</small></span>
+            <button type="button" className="botao-icone escuro" aria-label="Remover anexo" onClick={() => setArquivo(null)}>
+              <Icone nome="x" tamanho={20} />
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="anexo-caixa" onClick={() => seletor.current?.click()}>
+            <Icone nome="doc" /> Anexar foto ou PDF (opcional)
+          </button>
+        )}
 
         {erros.length > 0 && (
           <Aviso tom="err">

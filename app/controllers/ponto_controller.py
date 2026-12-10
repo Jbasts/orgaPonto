@@ -1,13 +1,16 @@
 """Endpoints do ponto do funcionário: meu dia, prévia e marcação."""
 from typing import Any
 
-from flask import jsonify
+from datetime import date
+
+from flask import jsonify, request
 from flask_login import current_user
 
 from app.controllers import serializadores
 from app.controllers.comum import contexto, coordenadas, corpo, erro, fuso, somente_funcionario
 from app.entities.enums import TipoMarcacao
-from app.services import meu_dia_service, ponto_service
+from app.services import historico_service, meu_dia_service, ponto_service
+from app.utils import datas
 
 
 @somente_funcionario
@@ -54,3 +57,23 @@ def marcar() -> Any:
     if status_http >= 400:
         return erro(res.mensagem or "Marcação não registrada.", status_http, res.status, marcacao=corpo_resposta)
     return jsonify(corpo_resposta), status_http
+
+
+def _data_arg(nome: str) -> date | None:
+    try:
+        return date.fromisoformat(request.args.get(nome, ""))
+    except ValueError:
+        return None
+
+
+@somente_funcionario
+def historico() -> Any:
+    hoje = datas.data_referencia(datas.agora_utc(), fuso())
+    try:
+        periodo = historico_service.calcular_periodo(
+            request.args.get("modo", historico_service.SEMANA), hoje,
+            _data_arg("ref"), _data_arg("inicio"), _data_arg("fim"),
+        )
+    except historico_service.PeriodoInvalido as e:
+        return erro(str(e), 422, "VALIDACAO")
+    return jsonify(historico_service.historico(current_user, periodo, fuso()))

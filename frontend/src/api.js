@@ -21,9 +21,13 @@ async function requisitar(metodo, caminho, corpo) {
     headers: { Accept: "application/json" },
   };
   if (metodo !== "GET") {
-    opcoes.headers["Content-Type"] = "application/json";
     if (csrfToken) opcoes.headers["X-CSRFToken"] = csrfToken;
-    opcoes.body = JSON.stringify(corpo ?? {});
+    if (corpo instanceof FormData) {
+      opcoes.body = corpo; // o navegador define o multipart com o boundary
+    } else {
+      opcoes.headers["Content-Type"] = "application/json";
+      opcoes.body = JSON.stringify(corpo ?? {});
+    }
   }
   let resposta;
   try {
@@ -33,11 +37,16 @@ async function requisitar(metodo, caminho, corpo) {
   }
   const dados = await resposta.json().catch(() => ({}));
   definirCsrf(dados.csrf_token);
-  if (!resposta.ok) throw new ErroApi(resposta.status, dados);
+  if (!resposta.ok) {
+    if (resposta.status === 413 && !dados.mensagem) dados.mensagem = "O anexo pode ter até 5 MB.";
+    throw new ErroApi(resposta.status, dados);
+  }
   return dados;
 }
 
 export const api = {
   get: (caminho) => requisitar("GET", caminho),
   post: (caminho, corpo) => requisitar("POST", caminho, corpo),
+  // corpo em FormData (formulário com arquivo)
+  enviar: (caminho, formData) => requisitar("POST", caminho, formData),
 };

@@ -14,8 +14,9 @@ from app.services import email_service, senha_service
 
 
 @pytest.fixture(scope="session")
-def app() -> Iterator[Flask]:
+def app(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Flask]:
     app = create_app("testing")
+    app.config["UPLOAD_DIR"] = str(tmp_path_factory.mktemp("uploads"))
     assert app.config["SQLALCHEMY_DATABASE_URI"].endswith("_teste"), "testes só no banco de teste"
     with app.app_context():
         db.drop_all()

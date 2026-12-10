@@ -60,3 +60,13 @@ class JustificativaRepository(BaseRepository):
             .order_by(Justificativa.data_referencia, Justificativa.id)
         )
         return list(db.session.scalars(consulta))
+
+    @staticmethod
+    def listar_do_funcionario_periodo(funcionario_id: int, inicio: date, fim: date) -> list[Justificativa]:
+        consulta = (
+            select(Justificativa).where(
+                Justificativa.funcionario_id == funcionario_id,
+                Justificativa.data_referencia.between(inicio, fim),
+            ).order_by(Justificativa.criado_em)
+        )
+        return list(db.session.scalars(consulta))

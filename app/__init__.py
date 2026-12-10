@@ -48,6 +48,10 @@ def _registrar_erros(app: Flask) -> None:
     def muitas_tentativas(_: Exception) -> Any:
         return jsonify({"erro": "LIMITE", "mensagem": "Muitas tentativas. Aguarde um minuto."}), 429
 
+    @app.errorhandler(413)
+    def grande_demais(_: Exception) -> Any:
+        return jsonify({"erro": "GRANDE_DEMAIS", "mensagem": "O anexo pode ter até 5 MB."}), 413
+
     @app.errorhandler(404)
     def nao_encontrado(e: Exception) -> Any:
         if request.path.startswith("/api/"):

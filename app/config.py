@@ -32,6 +32,8 @@ class Config:
     URL_BASE: str = os.getenv("URL_BASE", "http://localhost:5000")
 
     SPA_DIR: str = str(RAIZ / "frontend" / "dist")
+    # Anexos das justificativas: fora de qualquer pasta pública.
+    UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", str(RAIZ / "uploads"))
     # Atrás do Cloudflare Tunnel use "CF-Connecting-IP". Vazio = IP da conexão direta.
     IP_CABECALHO: str = os.getenv("IP_CABECALHO", "")
 
