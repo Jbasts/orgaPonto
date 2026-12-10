@@ -60,6 +60,12 @@ class MarcacaoRepository(BaseRepository):
         return db.session.scalar(consulta)
 
     @staticmethod
+    def existe_no_periodo(inicio: date, fim: date) -> bool:
+        """Há alguma marcação (de qualquer funcionário) no período?"""
+        consulta = select(Marcacao.id).where(Marcacao.data_referencia.between(inicio, fim)).limit(1)
+        return db.session.scalar(consulta) is not None
+
+    @staticmethod
     def existe(funcionario_id: int, dia: date, tipo: TipoMarcacao) -> bool:
         consulta = select(Marcacao.id).where(
             Marcacao.funcionario_id == funcionario_id,

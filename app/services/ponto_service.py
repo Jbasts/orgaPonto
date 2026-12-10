@@ -14,7 +14,7 @@ from app.services.contexto import Contexto, Coordenadas
 from app.services.geofence_service import ResultadoGeofence
 from app.services.jornada_service import ORDEM, proximo_tipo  # noqa: F401  (reexportados)
 from app.utils import datas
-from app.utils.geo import haversine_metros
+from app.utils.geo import deslocamento_metros
 
 REGISTRADA = "REGISTRADA"
 JA_EXISTIA = "JA_EXISTIA"
@@ -176,10 +176,7 @@ def previa(funcionario: Funcionario, coords: Coordenadas | None, tz: str) -> Pre
     minimo = dia_service.parametros_do(funcionario).intervalo_min_minutos
     dx = dy = None
     if local and coords:
-        dy = haversine_metros(local.latitude, local.longitude, coords.latitude, local.longitude)
-        dx = haversine_metros(local.latitude, local.longitude, local.latitude, coords.longitude)
-        dy = dy if coords.latitude >= local.latitude else -dy
-        dx = dx if coords.longitude >= local.longitude else -dx
+        dx, dy = deslocamento_metros(local.latitude, local.longitude, coords.latitude, coords.longitude)
     return Previa(
         tipo, datas.para_local(datas.agora_utc(), tz).strftime("%H:%M"), geo,
         dx, dy, intervalo, aviso_almoco(tipo, intervalo, minimo) if tipo else None,

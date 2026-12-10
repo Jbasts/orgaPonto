@@ -121,7 +121,8 @@ def variacoes(p: ParametrosJornada, m: Mapping[T, time]) -> dict[T, int]:
     return {t: sinal[t] * (_min(m[t]) - _min(p.previsto(t))) for t in ORDEM if t in m}
 
 
-def _variacoes_que_contam(p: ParametrosJornada, v: dict[T, int]) -> dict[T, int]:
+def variacoes_que_contam(p: ParametrosJornada, v: dict[T, int]) -> dict[T, int]:
+    """Aplica a tolerância: só sobram as variações que contam como atraso ou extra."""
     if sum(abs(x) for x in v.values()) > p.tolerancia_dia_min:
         return v
     return {t: x for t, x in v.items() if abs(x) > p.tolerancia_marcacao_min}
@@ -138,7 +139,7 @@ def calcular_dia(
     completo = not faltando
 
     if completo and previsto:
-        contam = _variacoes_que_contam(p, variacoes(p, m))
+        contam = variacoes_que_contam(p, variacoes(p, m))
         saldo = sum(contam.values())
         atraso = sum(-contam.get(t, 0) for t in (T.ENTRADA, T.VOLTA_ALMOCO) if contam.get(t, 0) < 0)
         dentro = not contam
