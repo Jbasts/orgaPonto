@@ -28,6 +28,22 @@ class ResultadoMarcacao:
     situacao: tuple[str, str] | None = None  # (texto, tom)
 
 
+ORDEM = (TipoMarcacao.ENTRADA, TipoMarcacao.SAIDA_ALMOCO, TipoMarcacao.VOLTA_ALMOCO, TipoMarcacao.SAIDA)
+
+
+def proximo_tipo(feitas: set[TipoMarcacao]) -> TipoMarcacao | None:
+    """Próxima marcação na ordem do dia; None se o dia já está completo."""
+    for tipo in ORDEM:
+        if tipo not in feitas:
+            return tipo
+    return None
+
+
+def proxima_marcacao_do_dia(funcionario_id: int, tz: str) -> TipoMarcacao | None:
+    hoje = datas.data_referencia(datas.agora_utc(), tz)
+    return proximo_tipo({m.tipo for m in MarcacaoRepository.marcacoes_do_dia(funcionario_id, hoje)})
+
+
 def calcular_hash(
     funcionario_id: int, tipo: TipoMarcacao, registrado_em: datetime, hash_anterior: str | None
 ) -> str:

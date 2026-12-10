@@ -112,3 +112,27 @@ a { color: inherit; }
 .pilha { display: flex; flex-direction: column; gap: 12px; }
 .espaco-g { margin-top: 36px; }
 .espaco-m { margin-top: 20px; }
+
+/* ---------- passo 6: tela 02 e justificativa ---------- */
+.icone-redondo { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; margin-left: auto; margin-right: auto; }
+.icone-redondo.err { background: var(--err-bg); color: var(--err); }
+.icone-redondo.ok { background: var(--ok-bg); color: var(--ok); }
+.texto-apoio { color: #5b6675; margin-top: 12px; line-height: 1.55; font-size: 15px; }
+.rotulo-cartao { font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .8px; }
+.passo-ativar { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #3b4757; padding: 6px; border-radius: 10px; }
+.passo-ativar svg { flex: none; color: var(--navy); margin-top: 2px; }
+.passo-ativar.destaque { background: #fff6ea; outline: 1.5px solid var(--gold); }
+.cabecalho-tela { display: flex; align-items: center; gap: 12px; }
+.botao-icone.escuro { color: var(--navy); }
+fieldset.campo { border: none; }
+.campo legend { font-size: 13px; font-weight: 500; color: #5b6675; letter-spacing: .3px; margin-bottom: 6px; }
+.grade-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opcao { height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--text); font-size: 15px; text-align: left; padding: 0 14px; }
+.opcao.marcada { border-color: var(--gold); background: #fffaf3; font-weight: 700; }
+.duas-colunas { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+.entrada select { flex: 1; min-width: 0; background: none; border: none; outline: none; font-size: 16px; font-family: inherit; color: inherit; }
+.clara .entrada select { color: var(--text); }
+.entrada input[type="date"], .entrada input[type="time"] { color-scheme: light; }
+.area-texto { border-radius: 12px; border: 1px solid var(--line); padding: 12px 14px; font: inherit; font-size: 15px; line-height: 1.45; color: var(--text); resize: vertical; min-height: 96px; background: #fff; }
+.area-texto:focus { outline: none; border-color: var(--gold); }
+.aviso-externo { margin-top: 18px; }

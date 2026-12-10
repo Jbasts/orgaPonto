@@ -32,6 +32,8 @@ class Config:
     URL_BASE: str = os.getenv("URL_BASE", "http://localhost:5000")
 
     SPA_DIR: str = str(RAIZ / "frontend" / "dist")
+    # Atrás do Cloudflare Tunnel use "CF-Connecting-IP". Vazio = IP da conexão direta.
+    IP_CABECALHO: str = os.getenv("IP_CABECALHO", "")
 
     RATELIMIT_STORAGE_URI: str = "memory://"
     MAX_CONTENT_LENGTH: int = 6 * 1024 * 1024  # anexos até 5 MB + folga do form

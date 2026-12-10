@@ -7,6 +7,7 @@ import ConfirmarEmail from "./pages/ConfirmarEmail.jsx";
 import SemLocalizacao from "./pages/SemLocalizacao.jsx";
 import Hoje from "./pages/Hoje.jsx";
 import PainelAdmin from "./pages/admin/Painel.jsx";
+import NovaJustificativa from "./pages/NovaJustificativa.jsx";
 
 function destinoInicial(usuario) {
   if (!usuario) return "/login";
@@ -42,6 +43,10 @@ export default function App() {
       />
       <Route path="/entrada" element={<Protegida perfil="FUNCIONARIO"><ResultadoEntrada /></Protegida>} />
       <Route path="/" element={<Protegida perfil="FUNCIONARIO"><Hoje /></Protegida>} />
+      <Route
+        path="/justificativas/nova"
+        element={<Protegida perfil="FUNCIONARIO"><NovaJustificativa /></Protegida>}
+      />
       <Route path="/admin/*" element={<Protegida perfil="ADMIN"><PainelAdmin /></Protegida>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

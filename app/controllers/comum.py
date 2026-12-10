@@ -10,8 +10,16 @@ from app.services import auth_service
 from app.services.contexto import Contexto, Coordenadas
 
 
+def ip_cliente() -> str | None:
+    """IP real. Atrás do Cloudflare Tunnel, vem no cabeçalho configurado em IP_CABECALHO."""
+    cabecalho = current_app.config.get("IP_CABECALHO")
+    if cabecalho and request.headers.get(cabecalho):
+        return request.headers[cabecalho].split(",")[0].strip()[:45]
+    return request.remote_addr
+
+
 def contexto() -> Contexto:
-    return Contexto(ip=request.remote_addr, user_agent=request.headers.get("User-Agent"))
+    return Contexto(ip=ip_cliente(), user_agent=request.headers.get("User-Agent"))
 
 
 def corpo() -> dict[str, Any]:
@@ -55,6 +63,17 @@ def funcionario_liberado(view: Callable) -> Callable:
         pendencias = auth_service.pendencias_primeiro_acesso(current_user)
         if pendencias:
             return erro("Conclua o primeiro acesso.", 403, "PRIMEIRO_ACESSO", pendencias=pendencias)
+        return view(*args, **kwargs)
+    return envolvida
+
+
+def somente_funcionario(view: Callable) -> Callable:
+    """Telas de ponto: admin não marca ponto nem justifica."""
+    @wraps(view)
+    @funcionario_liberado
+    def envolvida(*args: Any, **kwargs: Any) -> Any:
+        if current_user.is_admin:
+            return erro("O administrador não registra ponto.", 403, "SEM_PERMISSAO")
         return view(*args, **kwargs)
     return envolvida
 

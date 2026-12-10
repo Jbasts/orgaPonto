@@ -41,6 +41,19 @@ class JustificativaRepository(BaseRepository):
         return list(db.session.scalars(consulta))
 
     @staticmethod
+    def existe_pendente(funcionario_id: int, dia: date, tipo_marcacao: object | None) -> bool:
+        consulta = select(Justificativa.id).where(
+            Justificativa.funcionario_id == funcionario_id,
+            Justificativa.data_referencia == dia,
+            Justificativa.status == StatusJustificativa.PENDENTE,
+        )
+        if tipo_marcacao is None:
+            consulta = consulta.where(Justificativa.tipo_marcacao.is_(None))
+        else:
+            consulta = consulta.where(Justificativa.tipo_marcacao == tipo_marcacao)
+        return db.session.scalar(consulta.limit(1)) is not None
+
+    @staticmethod
     def listar_do_periodo(inicio: date, fim: date) -> list[Justificativa]:
         consulta = (
             select(Justificativa).where(Justificativa.data_referencia.between(inicio, fim))

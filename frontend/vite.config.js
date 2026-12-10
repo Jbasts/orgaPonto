@@ -8,6 +8,8 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    // Túnel HTTPS para testar o GPS no celular (cloudflared tunnel --url http://localhost:5173)
+    allowedHosts: [".trycloudflare.com"],
     proxy: {
       "/api": "http://localhost:5000",
       "/health": "http://localhost:5000",

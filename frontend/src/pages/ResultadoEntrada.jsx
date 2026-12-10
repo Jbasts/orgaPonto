@@ -54,10 +54,21 @@ export default function ResultadoEntrada() {
         </>
       )}
 
-      <div className="empurra espaco-g">
+      <div className="empurra espaco-g pilha">
         <button className="btn btn-ouro" onClick={() => navigate("/", { replace: true })}>
           Ir para o meu ponto
         </button>
+        {!registrada && bloqueio?.motivo === "SEM_LOCALIZACAO" && (
+          <button className="btn btn-contorno" onClick={() => navigate("/localizacao", { state: { voltarPara: "/" } })}>
+            Como ativar a localização
+          </button>
+        )}
+        {!registrada && (
+          <button className="btn btn-contorno"
+            onClick={() => navigate("/justificativas/nova?categoria=SERVICO_EXTERNO", { replace: true })}>
+            Estou fora da empresa (serviço externo)
+          </button>
+        )}
       </div>
     </main>
   );

@@ -64,8 +64,10 @@ def login() -> Any:
     resposta: dict[str, Any] = {
         "usuario": serializadores.usuario(f), "csrf_token": generate_csrf(), "entrada": None,
     }
-    # Admin não registra ponto; primeiro acesso registra só depois de concluído.
-    if not f.is_admin and not auth_service.pendencias_primeiro_acesso(f):
+    # Admin não registra ponto; primeiro acesso registra só depois de concluído;
+    # quem declarou serviço externo vai direto para a justificativa (sem tentar marcar).
+    externo = bool(dados.get("servico_externo"))
+    if not f.is_admin and not externo and not auth_service.pendencias_primeiro_acesso(f):
         resposta["entrada"] = _entrada(f, dados)
     return jsonify(resposta)
 

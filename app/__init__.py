@@ -57,9 +57,11 @@ def _registrar_erros(app: Flask) -> None:
 
 def _registrar_blueprints(app: Flask) -> None:
     from app.routes.auth_routes import auth_bp
+    from app.routes.justificativa_routes import justificativa_bp
     from app.routes.saude_routes import saude_bp
     from app.routes.spa_routes import spa_bp
 
     app.register_blueprint(saude_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(justificativa_bp)
     app.register_blueprint(spa_bp)  # por último: pega o que não for /api

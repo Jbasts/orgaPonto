@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 import { useSessao } from "../sessao.jsx";
 import { useLocalizacao } from "../hooks/useLocalizacao.js";
@@ -59,6 +59,8 @@ export default function Login() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState(null);
   const [ajudaSenha, setAjudaSenha] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const externo = params.get("externo") === "1";
 
   useEffect(() => {
     setArea(null);
@@ -67,17 +69,18 @@ export default function Login() {
 
   async function entrar(evento, { semLocalizacao = false } = {}) {
     evento?.preventDefault();
-    if (!coords && !semLocalizacao) {
-      navigate("/localizacao");
+    if (!coords && !semLocalizacao && !externo) {
+      navigate("/localizacao", { state: { voltarPara: "/login" } });
       return;
     }
     setErro(null);
     setEnviando(true);
     try {
-      const dados = await api.post("/login", { cpf, senha, ...(coords || {}) });
+      const dados = await api.post("/login", { cpf, senha, servico_externo: externo, ...(coords || {}) });
       setUsuario(dados.usuario);
       if (dados.usuario.pendencias.length) navigate("/primeiro-acesso", { replace: true });
       else if (dados.usuario.perfil === "ADMIN") navigate("/admin", { replace: true });
+      else if (externo) navigate("/justificativas/nova?categoria=SERVICO_EXTERNO", { replace: true });
       else if (dados.entrada?.status === "JA_EXISTIA") navigate("/", { replace: true });
       else navigate("/entrada", { replace: true, state: { entrada: dados.entrada } });
     } catch (e) {
@@ -129,7 +132,17 @@ export default function Login() {
           </div>
         </div>
 
-        <StatusLocalizacao estado={estado} area={area} onTentar={pedir} />
+        {externo ? (
+          <Aviso tom="info" icone="info">
+            Serviço externo: entre para enviar a justificativa. O ponto não será marcado agora.{" "}
+            <button type="button" className="link" style={{ color: "inherit", textDecoration: "underline" }}
+              onClick={() => setParams({})}>
+              Cancelar
+            </button>
+          </Aviso>
+        ) : (
+          <StatusLocalizacao estado={estado} area={area} onTentar={pedir} />
+        )}
         {erro && <Aviso tom="err">{erro}</Aviso>}
         {ajudaSenha && (
           <Aviso tom="info">Para redefinir a senha, fale com o RH ou com o administrador do sistema.</Aviso>
@@ -139,7 +152,7 @@ export default function Login() {
       <div className="empurra pilha espaco-g">
         <button className="btn btn-ouro" onClick={entrar} disabled={!podeEnviar}>
           <Icone nome="in" tamanho={20} />
-          {enviando ? "Entrando…" : "Entrar e registrar entrada"}
+          {enviando ? "Entrando…" : externo ? "Entrar e justificar" : "Entrar e registrar entrada"}
         </button>
         <div className="rodape-links">
           <button type="button" className="link" onClick={() => setAjudaSenha((v) => !v)}>
