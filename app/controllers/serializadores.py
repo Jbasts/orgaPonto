@@ -26,7 +26,9 @@ def _saudacao(hora: int) -> str:
 def marcacao(res: ResultadoMarcacao | None, user_agent: str | None, tz: str) -> dict[str, Any] | None:
     if res is None:
         return None
-    dados: dict[str, Any] = {"status": res.status, "tipo": res.tipo.value}
+    dados: dict[str, Any] = {
+        "status": res.status, "tipo": res.tipo.value, "mensagem": res.mensagem, "avisos": res.avisos,
+    }
     if res.marcacao:
         local = datas.para_local(res.marcacao.registrado_em, tz)
         texto, tom = res.situacao or ("", "ok")

@@ -46,6 +46,12 @@ class ResultadoDia:
         return bool(self.faltando) and len(self.faltando) < len(ORDEM)
 
 
+def proximo_tipo(feitas: Iterable[T]) -> T | None:
+    """Próxima marcação na ordem do dia; None se o dia já está completo."""
+    feitas = set(feitas)
+    return next((t for t in ORDEM if t not in feitas), None)
+
+
 def parametros_de(jornada: object | None) -> ParametrosJornada:
     """Converte a entidade Jornada (ou None = padrão) em parâmetros de cálculo."""
     if jornada is None:
@@ -78,6 +84,11 @@ def situacao_marcacao(p: ParametrosJornada, dia: date, tipo: T, hora: time) -> t
 
 def _min(t: time) -> int:
     return t.hour * 60 + t.minute
+
+
+def duracao_jornada(p: ParametrosJornada) -> int:
+    """Duração de um dia de trabalho da jornada (ex.: 8h40 = 520)."""
+    return _min(p.saida) - _min(p.entrada) - (_min(p.volta_almoco) - _min(p.saida_almoco))
 
 
 def minutos_previstos(p: ParametrosJornada, dia: date, abonado: bool = False) -> int:

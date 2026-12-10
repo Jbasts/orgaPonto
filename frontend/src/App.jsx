@@ -8,6 +8,8 @@ import SemLocalizacao from "./pages/SemLocalizacao.jsx";
 import Hoje from "./pages/Hoje.jsx";
 import PainelAdmin from "./pages/admin/Painel.jsx";
 import NovaJustificativa from "./pages/NovaJustificativa.jsx";
+import Perfil from "./pages/Perfil.jsx";
+import EmBreve from "./pages/EmBreve.jsx";
 
 function destinoInicial(usuario) {
   if (!usuario) return "/login";
@@ -43,6 +45,9 @@ export default function App() {
       />
       <Route path="/entrada" element={<Protegida perfil="FUNCIONARIO"><ResultadoEntrada /></Protegida>} />
       <Route path="/" element={<Protegida perfil="FUNCIONARIO"><Hoje /></Protegida>} />
+      <Route path="/perfil" element={<Protegida perfil="FUNCIONARIO"><Perfil /></Protegida>} />
+      <Route path="/historico" element={<Protegida perfil="FUNCIONARIO"><EmBreve titulo="Histórico" /></Protegida>} />
+      <Route path="/justificativas" element={<Protegida perfil="FUNCIONARIO"><EmBreve titulo="Justificativas" /></Protegida>} />
       <Route
         path="/justificativas/nova"
         element={<Protegida perfil="FUNCIONARIO"><NovaJustificativa /></Protegida>}

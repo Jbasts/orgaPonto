@@ -1,6 +1,6 @@
 from datetime import date
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.entities import Marcacao
 from app.entities.enums import TipoMarcacao
@@ -48,6 +48,14 @@ class MarcacaoRepository(BaseRepository):
             .where(Marcacao.funcionario_id == funcionario_id)
             .order_by(Marcacao.registrado_em.desc(), Marcacao.id.desc())
             .limit(1)
+        )
+        return db.session.scalar(consulta)
+
+    @staticmethod
+    def primeira_data(funcionario_id: int) -> date | None:
+        """Dia da primeira marcação (início do banco de horas)."""
+        consulta = select(func.min(Marcacao.data_referencia)).where(
+            Marcacao.funcionario_id == funcionario_id
         )
         return db.session.scalar(consulta)
 
